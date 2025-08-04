@@ -233,7 +233,18 @@ function updateSpecificSettings(selectedItems) {
             'hintergrundfarbe': 'Farbeinstellungen',
             'textfarbe': 'Farbeinstellungen',
             'position': 'Positionierung',
-            'kategorie': 'Kategorisierung'
+            'kategorie': 'Kategorisierung',
+            // App-Push Gruppierungen
+            'empfaengerkreis': 'Push-Versand Einstellungen',
+            'testgeraete': 'Push-Versand Einstellungen',
+            'feed': 'Push-Versand Einstellungen',
+            'mobileZielUrl': 'Push-Versand Einstellungen',
+            'kunde': 'Kundeninformationen',
+            'kundeName': 'Kundeninformationen',
+            'werbung': 'Kundeninformationen',
+            'versandzeit': 'Zeitplanung',
+            'titel': 'Nachrichteninhalt',
+            'nachricht': 'Nachrichteninhalt'
         };
         
         // Gruppierte Felder generieren
@@ -277,13 +288,24 @@ function updateSpecificSettings(selectedItems) {
  */
 function generateFieldHTML(field) {
     const labels = {
-        'bild': 'Bild-URL',
+        'bild': 'Bild (optional)',
         'hintergrundfarbe': 'Hintergrundfarbe',
         'textfarbe': 'Textfarbe',
         'position': 'Position',
         'kategorie': 'Kategorie',
         'reichweite': 'Reichweite',
-        'zielgruppe': 'Zielgruppe'
+        'zielgruppe': 'Zielgruppe',
+        // App-Push spezifische Labels
+        'empfaengerkreis': 'Empfängerkreis',
+        'testgeraete': 'Testgeräte',
+        'feed': 'Feed',
+        'mobileZielUrl': 'Mobile Ziel-URL',
+        'kunde': 'Kunde',
+        'kundeName': 'Name',
+        'werbung': 'Werbung/Anzeige',
+        'versandzeit': 'Versandzeit',
+        'titel': 'Titel',
+        'nachricht': 'Nachricht'
     };
     
     const label = labels[field] || field.charAt(0).toUpperCase() + field.slice(1);
@@ -308,12 +330,67 @@ function generateFieldHTML(field) {
                 <option value="5">Position 5</option>
             </select>
         `;
+    } else if (field === 'empfaengerkreis') {
+        // Empfängerkreis Dropdown
+        return `
+            <label for="${field}">${label}</label>
+            <select id="${field}" name="${field}">
+                <option value="Einzelne Testgeräte">Einzelne Testgeräte</option>
+                <option value="Testgeräte">Testgeräte</option>
+                <option value="Alle Nutzer">Alle Nutzer</option>
+            </select>
+        `;
+    } else if (field === 'feed') {
+        // Feed Dropdown
+        return `
+            <label for="${field}">${label}</label>
+            <select id="${field}" name="${field}">
+                <option value="Werbung (Hot Stocks)">Werbung (Hot Stocks)</option>
+                <option value="News Feed">News Feed</option>
+                <option value="Premium Feed">Premium Feed</option>
+            </select>
+        `;
+    } else if (field === 'testgeraete') {
+        // Testgeräte Input
+        return `
+            <label for="${field}">${label}</label>
+            <input type="text" id="${field}" name="${field}" 
+                   placeholder="z.B. t70b: Samsung">
+        `;
+    } else if (field === 'versandzeit') {
+        // Versandzeit - Datetime Local Input
+        return `
+            <label for="${field}">${label}</label>
+            <input type="datetime-local" id="${field}" name="${field}" 
+                   value="${new Date().toISOString().slice(0, 16)}">
+        `;
+    } else if (field === 'titel') {
+        // Titel Input mit Beispiel
+        return `
+            <label for="${field}">${label}</label>
+            <input type="text" id="${field}" name="${field}" 
+                   placeholder="z.B. Eilmeldung">
+        `;
+    } else if (field === 'nachricht') {
+        // Nachricht Textarea
+        return `
+            <label for="${field}">${label}</label>
+            <textarea id="${field}" name="${field}" rows="3" 
+                      placeholder="z.B. DAX steigt auf über 10.000 Punkte"></textarea>
+        `;
     } else if (field === 'bild') {
-        // Bild-URL Input
+        // Bild-URL Input mit Beispiel
         return `
             <label for="${field}">${label}</label>
             <input type="url" id="${field}" name="${field}" 
-                   placeholder="https://example.com/bild.jpg">
+                   placeholder="z.B. http://media.boersennews.de/images/news/ölpreis.180.jpg">
+        `;
+    } else if (field === 'mobileZielUrl') {
+        // Mobile Ziel-URL
+        return `
+            <label for="${field}">${label}</label>
+            <input type="url" id="${field}" name="${field}" 
+                   placeholder="https://www.boersennews.de/mobile/...">
         `;
     } else {
         // Standard Text-Input

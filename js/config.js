@@ -99,6 +99,51 @@ export const werbemittelConfig = {
         defaults: {
             platzierung: 'Rechts'
         }
+    },
+    
+    // Push-Benachrichtigungen
+    'app-push': {
+        name: 'App-Push Hauptversand',
+        fields: [
+            'empfaengerkreis',    // Empfängerkreis (Einzelne Testgeräte, Testgeräte, etc.)
+            'testgeraete',        // z.B. t70b: Samsung
+            'feed',               // z.B. Werbung (Hot Stocks)
+            'mobileZielUrl',      // Mobile Ziel-URL
+            'wertpapier',         // Wertpapier (optional)
+            'kunde',              // Kunde
+            'kundeName',          // Name
+            'werbung',            // Werbung/Anzeige
+            'versandzeit',        // Versandzeit für Hauptversand
+            'titel',              // z.B. Eilmeldung
+            'nachricht',          // z.B. DAX steigt auf über 10.000 Punkte
+            'bild'                // Bild (optional) - absoluter Pfad
+        ],
+        defaults: {
+            empfaengerkreis: 'Einzelne Testgeräte',
+            feed: 'Werbung (Hot Stocks)',
+            versandzeit: new Date().toISOString().slice(0, 16).replace('T', ' ')
+        }
+    },
+    'app-push-retargeting1': {
+        name: 'App-Push Retargeting 1',
+        fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
+        defaults: {
+            versandzeit: new Date(Date.now() + 3600000).toISOString().slice(0, 16).replace('T', ' ') // +1 Stunde
+        }
+    },
+    'app-push-retargeting2': {
+        name: 'App-Push Retargeting 2',
+        fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
+        defaults: {
+            versandzeit: new Date(Date.now() + 7200000).toISOString().slice(0, 16).replace('T', ' ') // +2 Stunden
+        }
+    },
+    'app-push-retargeting3': {
+        name: 'App-Push Retargeting 3',
+        fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
+        defaults: {
+            versandzeit: new Date(Date.now() + 10800000).toISOString().slice(0, 16).replace('T', ' ') // +3 Stunden
+        }
     }
 };
 

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werbemittel Tool - News Management</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/news-list.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/reporting.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>News-Management</h1>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchPage('news')">News-Liste</button>
+            <button class="nav-tab" onclick="switchPage('reporting')">Werbemittel-Reporting</button>
+        </div>
+    </div>
+
+    <!-- News List Page -->
+    <div id="newsPage" class="page active">
+        <div class="news-list-container">
+            <div class="filter-bar">
+                <input type="text" class="search-input" placeholder="Suche nach Titel, ISIN, Unternehmen...">
+                <select class="filter-select">
+                    <option>Alle Quellen</option>
+                    <option>MediaFeed</option>
+                    <option>Börse News</option>
+                </select>
+                <select class="filter-select">
+                    <option>Heute</option>
+                    <option>Letzte 7 Tage</option>
+                    <option>Letzte 30 Tage</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table id="newsTable">
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Uhrzeit</th>
+                            <th>Status</th>
+                            <th>Quelle</th>
+                            <th>Headline</th>
+                            <th>Autor</th>
+                            <th>Edit</th>
+                            <th>GA4</th>
+                            <th>Werbemittel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>12:01:09</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Aya erweitert Marokko-Projekt um neue hochgradige Zone</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Aya erweitert Marokko-Projekt um neue hochgradige Zone', 'CA05467X1050', 'A2PNFN', 'Aya Gold & Silver')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:35:17</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Prospect meldet neue Funde im Kupferprojekt Mumbezhi</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Prospect meldet neue Funde im Kupferprojekt Mumbezhi', 'AU000000PRS3', 'A3C5NG', 'Prospect Resources')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:28:10</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Eilmeldung: NATO-Auftrag für Volatus Aerospace – Historie</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Eilmeldung: NATO-Auftrag für Volatus Aerospace', 'CA92858L2021', 'A3D37R', 'Volatus Aerospace')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:28:10</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Vom Sitzungssaal zum Bohrkern: 750-Millionen-Euro-Finanzier</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Vom Sitzungssaal zum Bohrkern: 750-Millionen-Euro-Finanzier', 'CA34630Q1090', 'A3D7YQ', 'Forge Resources')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>09:45:00</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>Börse News</td>
+                            <td>Multi-Asset-Holding mit zwei ISINs im Fokus</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Multi-Asset-Holding mit zwei ISINs im Fokus', 'DE0005190003;US0378331005', 'ABC123', 'Test Holding AG')">WM</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reporting Page -->
+    <div id="reportingPage" class="page">
+        <div class="reporting-container">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Aktive Werbemittel</h3>
+                    <div class="stat-value">24</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Heutige Buchungen</h3>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Diese Woche</h3>
+                    <div class="stat-value">68</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Offene Rechnungen</h3>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Umsatz (Monat)</h3>
+                    <div class="stat-value">€18,450</div>
+                </div>
+            </div>
+
+            <!-- Reporting Table -->
+            <div class="news-list-container">
+                <div class="filter-bar">
+                    <select class="filter-select" id="yearSelect" onchange="loadYear()">
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                    <select class="filter-select" id="monthSelect" onchange="filterByMonth()">
+                        <option value="">Alle Monate</option>
+                        <option value="1">Januar</option>
+                        <option value="2">Februar</option>
+                        <option value="3">März</option>
+                        <option value="4">April</option>
+                        <option value="5">Mai</option>
+                        <option value="6">Juni</option>
+                        <option value="7">Juli</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Dezember</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="Suche in Planung..." style="width: 300px;">
+                    <button class="btn btn-primary" onclick="exportReport()">Export CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="reportingTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30px;">T</th>
+                                <th style="width: 90px;">Datum</th>
+                                <th style="width: 30px;">T</th>
+                                <th style="width: 50px;">Zeit</th>
+                                <th style="width: 120px;">Kunde</th>
+                                <th style="width: 60px;">Preis</th>
+                                <th style="width: 30px;">FC</th>
+                                <th style="width: 40px;">Wert</th>
+                                <th style="width: 60px;">BaFin</th>
+                                <th style="width: 60px;">Kanal</th>
+                                <th style="width: 80px;">Verteiler</th>
+                                <th style="width: 50px;">Blöcke</th>
+                                <th style="width: 60px;">HC-Block</th>
+                                <th>Werbemittel</th>
+                                <th style="width: 80px;">ISIN</th>
+                                <th style="width: 120px;">Unternehmen</th>
+                                <th style="width: 150px;">Titel</th>
+                                <th style="width: 60px;">Status</th>
+                                <th style="width: 80px;">Eingetragen</th>
+                                <th style="width: 90px;">Angebot</th>
+                                <th style="width: 90px;">Rechnung</th>
+                                <th style="width: 90px;">Zahlung</th>
+                                <th style="width: 50px;">Aktiv</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportingTableBody">
+                            <!-- Calendar rows will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+                <button id="loadMoreBtn" class="btn btn-secondary" onclick="loadMoreDays()" style="display: none; margin: 20px auto;">Weitere Tage laden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Werbemittel Modal -->
+    <div id="werbemittelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Werbemittel konfigurieren</h2>
+                <span class="close" onclick="closeWerbemittelModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Info Box -->
+                <div class="info-box">
+                    Multi-Mode aktiviert: Wählen Sie mehrere Werbemittel aus und konfigurieren Sie gemeinsame Felder einmalig.
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" onclick="selectAll()">Alle auswählen</button>
+                    <button class="btn btn-secondary" onclick="deselectAll()">Alle abwählen</button>
+                </div>
+
+                <!-- Werbemittel Selection -->
+                <div class="werbemittel-groups">
+                    <div class="werbemittel-group">
+                        <h3>Premium Platzierungen</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews1" value="topnews1" onchange="updateForm()">
+                            <label for="topnews1">Top-News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews2" value="topnews2" onchange="updateForm()">
+                            <label for="topnews2">Top-News 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews3" value="topnews3" onchange="updateForm()">
+                            <label for="topnews3">Top-News 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="bubble" value="bubble" onchange="updateForm()">
+                            <label for="bubble">Bubble</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="floating" value="floating" onchange="updateForm()">
+                            <label for="floating">Floating Banner</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Standard Werbemittel</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-tg3" value="25-android-ios-tg3" onchange="updateForm()">
+                            <label for="25-android-ios-tg3">25% Android+IOS App TG 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-tg4" value="25-android-ios-tg4" onchange="updateForm()">
+                            <label for="25-android-ios-tg4">25% Android+IOS App TG 4</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="watchlist-teaser" value="watchlist-teaser" onchange="updateForm()">
+                            <label for="watchlist-teaser">Watchlist-Teaser Android-IOS</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="floatingbanner" value="floatingbanner" onchange="updateForm()">
+                            <label for="floatingbanner">FloatingBanner</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-ret" value="25-android-ios-ret" onchange="updateForm()">
+                            <label for="25-android-ios-ret">25% Android+IOS App inkl. Ret.</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="huawei-app" value="huawei-app" onchange="updateForm()">
+                            <label for="huawei-app">Huawei-App</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="browser-push" value="browser-push" onchange="updateForm()">
+                            <label for="browser-push">Browser-Push</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="bn-newsletter" value="bn-newsletter" onchange="updateForm()">
+                            <label for="bn-newsletter">BN-Newsletter</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="performance-teaser" value="performance-teaser" onchange="updateForm()">
+                            <label for="performance-teaser">Performance Teaser</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="navigations-bubble" value="navigations-bubble" onchange="updateForm()">
+                            <label for="navigations-bubble">Navigations Bubble</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-app-1" value="topnews-app-1" onchange="updateForm()">
+                            <label for="topnews-app-1">TopNews App Position 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-app-2" value="topnews-app-2" onchange="updateForm()">
+                            <label for="topnews-app-2">TopNews App Position 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="ticker-portal" value="ticker-portal" onchange="updateForm()">
+                            <label for="ticker-portal">Ticker Portal</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="diskussionsteaser" value="diskussionsteaser" onchange="updateForm()">
+                            <label for="diskussionsteaser">Diskussionsteaser</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="searchad-app" value="searchad-app" onchange="updateForm()">
+                            <label for="searchad-app">SearchAd App (Anzeige in der Suchfunktion)</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Artikel & Content</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="artikel" value="artikel" onchange="updateForm()">
+                            <label for="artikel">Artikel</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="artikel2" value="artikel2" onchange="updateForm()">
+                            <label for="artikel2">Artikel 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="artikel3" value="artikel3" onchange="updateForm()">
+                            <label for="artikel3">Artikel 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="premiumboxstart" value="premiumboxstart" onchange="updateForm()">
+                            <label for="premiumboxstart">Premium Box Start</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="premiumbox" value="premiumbox" onchange="updateForm()">
+                            <label for="premiumbox">Premium Box</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="premiumbox2" value="premiumbox2" onchange="updateForm()">
+                            <label for="premiumbox2">Premium Box 2</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>App-Bereiche</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="community" value="community" onchange="updateForm()">
+                            <label for="community">Community</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="watchlist" value="watchlist" onchange="updateForm()">
+                            <label for="watchlist">Watchlist</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="portfolio" value="portfolio" onchange="updateForm()">
+                            <label for="portfolio">Portfolio</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="boerse" value="boerse" onchange="updateForm()">
+                            <label for="boerse">Börse</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="diskussion" value="diskussion" onchange="updateForm()">
+                            <label for="diskussion">Diskussion</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="aktientrends" value="aktientrends" onchange="updateForm()">
+                            <label for="aktientrends">Aktientrends</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="widget" value="widget" onchange="updateForm()">
+                            <label for="widget">Widget</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>News & Info</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news" value="news" onchange="updateForm()">
+                            <label for="news">News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news-favoriten" value="news-favoriten" onchange="updateForm()">
+                            <label for="news-favoriten">News Favoriten</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news-fuer-dich" value="news-fuer-dich" onchange="updateForm()">
+                            <label for="news-fuer-dich">News für dich</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="nutzerkommentare" value="nutzerkommentare" onchange="updateForm()">
+                            <label for="nutzerkommentare">Nutzerkommentare</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="suchergebnisse" value="suchergebnisse" onchange="updateForm()">
+                            <label for="suchergebnisse">Suchergebnisse</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="info-popup" value="info-popup" onchange="updateForm()">
+                            <label for="info-popup">Info-Pop Up</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="notizen" value="notizen" onchange="updateForm()">
+                            <label for="notizen">Notizen</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="kontextmenu" value="kontextmenu" onchange="updateForm()">
+                            <label for="kontextmenu">Kontextmenü</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="hashtag" value="hashtag" onchange="updateForm()">
+                            <label for="hashtag">Hashtag</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Timeline</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline1" value="timeline1" onchange="updateForm()">
+                            <label for="timeline1">Timeline 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline2" value="timeline2" onchange="updateForm()">
+                            <label for="timeline2">Timeline 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline3" value="timeline3" onchange="updateForm()">
+                            <label for="timeline3">Timeline 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline4" value="timeline4" onchange="updateForm()">
+                            <label for="timeline4">Timeline 4</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline5" value="timeline5" onchange="updateForm()">
+                            <label for="timeline5">Timeline 5</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Push-Benachrichtigungen</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push" value="app-push" onchange="updateForm()">
+                            <label for="app-push">App-Push Hauptversand</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push-retargeting1" value="app-push-retargeting1" onchange="updateForm()">
+                            <label for="app-push-retargeting1">App-Push Retargeting 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push-retargeting2" value="app-push-retargeting2" onchange="updateForm()">
+                            <label for="app-push-retargeting2">App-Push Retargeting 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="web-push" value="web-push" onchange="updateForm()">
+                            <label for="web-push">Web-Push</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Web-Werbemittel</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-web" value="topnews-web" onchange="updateForm()">
+                            <label for="topnews-web">Top News (Web)</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="content-news" value="content-news" onchange="updateForm()">
+                            <label for="content-news">Content News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="banner-ad" value="banner-ad" onchange="updateForm()">
+                            <label for="banner-ad">Banner Ad</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="ticker-web" value="ticker-web" onchange="updateForm()">
+                            <label for="ticker-web">Ticker (Web)</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="redaktioneller-hinweis" value="redaktioneller-hinweis" onchange="updateForm()">
+                            <label for="redaktioneller-hinweis">Redaktioneller Werbehinweis</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Spezial Werbemittel</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="socialshares" value="socialshares" onchange="updateForm()">
+                            <label for="socialshares">Social Shares</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="wallpaper" value="wallpaper" onchange="updateForm()">
+                            <label for="wallpaper">Wallpaper</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="halfpagead" value="halfpagead" onchange="updateForm()">
+                            <label for="halfpagead">Half Page Ad</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Section -->
+                <div id="dynamicForm" style="display: none;">
+                    <div class="form-section">
+                        <h3>Gemeinsame Einstellungen</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="zielUrl">Ziel-URL *</label>
+                                <input type="url" id="zielUrl" placeholder="https://www.boersennews.de/..." 
+                                       value="https://www.boersennews.de/mobile/news/feed/newsId/4827183">
+                            </div>
+                            <div class="form-group">
+                                <label for="wertpapier">Wertpapier (ISIN/WKN)</label>
+                                <input type="text" id="wertpapier" placeholder="ISIN oder WKN">
+                            </div>
+                            <div class="form-group" id="isinSelectContainer" style="display: none;">
+                                <label for="isinSelect">ISIN auswählen (mehrere gefunden)</label>
+                                <!-- Select wird dynamisch erstellt -->
+                            </div>
+                            <div class="form-group">
+                                <label for="isinConfirm" style="color: #d32f2f;">ISIN bestätigen (bitte prüfen) *</label>
+                                <input type="text" id="isinConfirm" placeholder="ISIN eingeben (z.B. DE0005190003)" 
+                                       style="border: 2px solid #d32f2f;" 
+                                       oninput="validateISIN(this)">
+                                <small id="isinError" style="color: #d32f2f; display: none;">ISIN muss 12 Zeichen haben (2 Buchstaben + 10 Zeichen)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="titel">Titel</label>
+                                <input type="text" id="titel" placeholder="Werbemittel-Titel">
+                            </div>
+                            <div class="form-group">
+                                <label for="text">Text</label>
+                                <textarea id="text" rows="3" placeholder="Werbetext"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="zeitraum">Zeitraum</label>
+                                <input type="text" id="zeitraum" placeholder="z.B. 08:00 - 22:00" value="08:00 - 22:00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specific Settings -->
+                    <div id="specificSettings" class="form-section" style="display: none;">
+                        <h3>Spezifische Einstellungen</h3>
+                        <div id="specificFormContent"></div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section">
+                        <h3>Vorschau der konfigurierten Werbemittel</h3>
+                        <div id="previewContent">
+                            <p style="color: #6c757d;">Wählen Sie Werbemittel aus, um die Vorschau zu sehen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <span id="selectedCount">0</span> Werbemittel ausgewählt
+                </div>
+                <div>
+                    <button class="btn btn-success" onclick="saveWerbemittel()">Werbemittel aktivieren</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/config-bundle.js"></script>
+    <script src="js/app-bundle.js"></script>
+</body>
+</html>

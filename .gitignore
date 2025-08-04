@@ -1,0 +1,32 @@
+# OS generierte Dateien
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor-spezifische Dateien
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Temporäre Dateien
+*.tmp
+*.temp
+.tmp/
+
+# Node modules (falls später hinzugefügt)
+node_modules/
+
+# Build-Dateien (falls später hinzugefügt)
+dist/
+build/

@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werbemittel Tool - News Management</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 300;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-tab {
+            padding: 8px 16px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .nav-tab.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        /* News List Styles */
+        .news-list-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .filter-bar {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Status Icon */
+        .status-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #28a745;
+            color: white;
+            font-size: 10px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-sm {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-edit {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-ga4 {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .btn-werbemittel {
+            background-color: #ff6b00;
+            color: white;
+            font-weight: 500;
+        }
+
+        .btn-werbemittel:hover {
+            background-color: #e55a00;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 20px auto;
+            padding: 0;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background-color: white;
+            z-index: 10;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            bottom: 0;
+            background-color: white;
+        }
+
+        .close {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        /* Info Box */
+        .info-box {
+            background-color: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .template-select {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        /* Werbemittel Selection */
+        .werbemittel-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .werbemittel-group {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+        }
+
+        .werbemittel-group h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #495057;
+        }
+
+        .werbemittel-item {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .werbemittel-item input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        /* Form Styles */
+        .form-section {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.2rem rgba(0,123,255,.25);
+        }
+
+        /* Preview Section */
+        .preview-section {
+            background-color: #e9ecef;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .preview-item {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid #dee2e6;
+        }
+
+        .preview-item h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+
+        .preview-details {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        /* Color Input */
+        .color-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .color-preview {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Hidden by default */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Reporting Page Styles */
+        .reporting-container {
+            max-width: 1600px;
+            margin: 20px auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .editable {
+            cursor: text;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .editable:hover {
+            background-color: #e9ecef;
+        }
+
+        .editable:focus {
+            background-color: white;
+            outline: 2px solid #007bff;
+            outline-offset: -2px;
+        }
+
+        /* Reporting table specific */
+        #reportingTable th {
+            font-size: 13px;
+        }
+
+        #reportingTable td {
+            font-size: 13px;
+            padding: 8px;
+        }
+
+        /* Calendar view styles */
+        .calendar-day-row {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .calendar-day-row td {
+            background-color: #e9ecef;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+
+        .werbemittel-checkbox {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>News-Management</h1>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchPage('news')">News-Liste</button>
+            <button class="nav-tab" onclick="switchPage('reporting')">Werbemittel-Reporting</button>
+        </div>
+    </div>
+
+    <!-- News List Page -->
+    <div id="newsPage" class="page active">
+        <div class="news-list-container">
+            <div class="filter-bar">
+                <input type="text" class="search-input" placeholder="Suche nach Titel, ISIN, Unternehmen...">
+                <select class="filter-select">
+                    <option>Alle Quellen</option>
+                    <option>MediaFeed</option>
+                    <option>Börse News</option>
+                </select>
+                <select class="filter-select">
+                    <option>Heute</option>
+                    <option>Letzte 7 Tage</option>
+                    <option>Letzte 30 Tage</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Uhrzeit</th>
+                            <th>Status</th>
+                            <th>Quelle</th>
+                            <th>Headline</th>
+                            <th>Autor</th>
+                            <th>Edit</th>
+                            <th>GA4</th>
+                            <th>Werbemittel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>12:01:09</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Aya erweitert Marokko-Projekt um neue hochgradige Zone</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Aya erweitert Marokko-Projekt um neue hochgradige Zone', 'CA05467X1050', 'A2PNFN', 'Aya Gold & Silver')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:35:17</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Prospect meldet neue Funde im Kupferprojekt Mumbezhi</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Prospect meldet neue Funde im Kupferprojekt Mumbezhi', 'AU000000PRS3', 'A3C5NG', 'Prospect Resources')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:28:10</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Eilmeldung: NATO-Auftrag für Volatus Aerospace – Historie</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Eilmeldung: NATO-Auftrag für Volatus Aerospace', 'CA92858L2021', 'A3D37R', 'Volatus Aerospace')">WM</button></td>
+                        </tr>
+                        <tr>
+                            <td>08.07.2025</td>
+                            <td>10:28:10</td>
+                            <td><span class="status-icon">●</span></td>
+                            <td>MediaFeed</td>
+                            <td>Vom Sitzungssaal zum Bohrkern: 750-Millionen-Euro-Finanzier</td>
+                            <td>-</td>
+                            <td><button class="btn btn-edit btn-sm">Edit</button></td>
+                            <td><button class="btn btn-ga4 btn-sm">GA4</button></td>
+                            <td><button class="btn btn-werbemittel btn-sm" onclick="openWerbemittelModal('Vom Sitzungssaal zum Bohrkern: 750-Millionen-Euro-Finanzier', 'CA34630Q1090', 'A3D7YQ', 'Forge Resources')">WM</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reporting Page -->
+    <div id="reportingPage" class="page">
+        <div class="reporting-container">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Aktive Werbemittel</h3>
+                    <div class="stat-value">24</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Heutige Buchungen</h3>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Diese Woche</h3>
+                    <div class="stat-value">68</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Offene Rechnungen</h3>
+                    <div class="stat-value">3</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Umsatz (Monat)</h3>
+                    <div class="stat-value">€18,450</div>
+                </div>
+            </div>
+
+            <!-- Reporting Table -->
+            <div class="news-list-container">
+                <div class="filter-bar">
+                    <select class="filter-select" id="yearSelect" onchange="loadYear()">
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                    </select>
+                    <select class="filter-select" id="monthSelect" onchange="filterByMonth()">
+                        <option value="">Alle Monate</option>
+                        <option value="0">Januar</option>
+                        <option value="1">Februar</option>
+                        <option value="2">März</option>
+                        <option value="3">April</option>
+                        <option value="4">Mai</option>
+                        <option value="5">Juni</option>
+                        <option value="6">Juli</option>
+                        <option value="7">August</option>
+                        <option value="8">September</option>
+                        <option value="9">Oktober</option>
+                        <option value="10">November</option>
+                        <option value="11">Dezember</option>
+                    </select>
+                    <input type="text" class="search-input" placeholder="Suche in Planung..." style="width: 300px;">
+                    <button class="btn btn-secondary" onclick="applyWeeklyTemplates()">Wochenvorlagen anwenden</button>
+                    <button class="btn btn-primary" onclick="exportReport()">Export CSV</button>
+                </div>
+                <div class="table-container">
+                    <table id="reportingTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 30px;">T</th>
+                                <th style="width: 90px;">Datum</th>
+                                <th style="width: 30px;">T</th>
+                                <th style="width: 50px;">Zeit</th>
+                                <th style="width: 120px;">Kunde</th>
+                                <th style="width: 60px;">Preis</th>
+                                <th style="width: 30px;">FC</th>
+                                <th style="width: 40px;">Wert</th>
+                                <th style="width: 60px;">BaFin</th>
+                                <th style="width: 60px;">Kanal</th>
+                                <th style="width: 80px;">Verteiler</th>
+                                <th style="width: 50px;">Blöcke</th>
+                                <th style="width: 60px;">HC-Block</th>
+                                <th>Werbemittel</th>
+                                <th style="width: 80px;">ISIN</th>
+                                <th style="width: 120px;">Unternehmen</th>
+                                <th style="width: 150px;">Titel</th>
+                                <th style="width: 60px;">Status</th>
+                                <th style="width: 80px;">Eingetragen</th>
+                                <th style="width: 90px;">Angebot</th>
+                                <th style="width: 90px;">Rechnung</th>
+                                <th style="width: 90px;">Zahlung</th>
+                                <th style="width: 50px;">Aktiv</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportingTableBody">
+                            <!-- Calendar rows will be generated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Werbemittel Modal -->
+    <div id="werbemittelModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Werbemittel konfigurieren</h2>
+                <span class="close" onclick="closeWerbemittelModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <!-- Info Box -->
+                <div class="info-box">
+                    Multi-Mode aktiviert: Wählen Sie mehrere Werbemittel aus und konfigurieren Sie gemeinsame Felder einmalig.
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <label>Vorlage laden:</label>
+                    <select class="template-select" onchange="loadTemplate(this.value)">
+                        <option value="">-- Vorlage wählen --</option>
+                        <option value="aktien-standard">Aktien Standard (TopNews + Aktientrends)</option>
+                        <option value="breaking-news">Breaking News (Bubble + Push)</option>
+                        <option value="premium">Premium Paket (Alle Top-Platzierungen)</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="selectAll()">Alle auswählen</button>
+                    <button class="btn btn-secondary" onclick="deselectAll()">Alle abwählen</button>
+                </div>
+
+                <!-- Werbemittel Selection -->
+                <div class="werbemittel-groups">
+                    <div class="werbemittel-group">
+                        <h3>Premium Platzierungen</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews1" value="topnews1" onchange="updateForm()">
+                            <label for="topnews1">Top-News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews2" value="topnews2" onchange="updateForm()">
+                            <label for="topnews2">Top-News 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="bubble" value="bubble" onchange="updateForm()">
+                            <label for="bubble">Bubble</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="floating" value="floating" onchange="updateForm()">
+                            <label for="floating">Floating Banner</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Standard Werbemittel</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-tg3" value="25-android-ios-tg3" onchange="updateForm()">
+                            <label for="25-android-ios-tg3">25% Android+IOS App TG 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-tg4" value="25-android-ios-tg4" onchange="updateForm()">
+                            <label for="25-android-ios-tg4">25% Android+IOS App TG 4</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="watchlist-teaser" value="watchlist-teaser" onchange="updateForm()">
+                            <label for="watchlist-teaser">Watchlist-Teaser Android-IOS</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="floatingbanner" value="floatingbanner" onchange="updateForm()">
+                            <label for="floatingbanner">FloatingBanner</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="25-android-ios-ret" value="25-android-ios-ret" onchange="updateForm()">
+                            <label for="25-android-ios-ret">25% Android+IOS App inkl. Ret.</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="huawei-app" value="huawei-app" onchange="updateForm()">
+                            <label for="huawei-app">Huawei-App</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="browser-push" value="browser-push" onchange="updateForm()">
+                            <label for="browser-push">Browser-Push</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="bn-newsletter" value="bn-newsletter" onchange="updateForm()">
+                            <label for="bn-newsletter">BN-Newsletter</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="performance-teaser" value="performance-teaser" onchange="updateForm()">
+                            <label for="performance-teaser">Performance Teaser</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="navigations-bubble" value="navigations-bubble" onchange="updateForm()">
+                            <label for="navigations-bubble">Navigations Bubble</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-app-1" value="topnews-app-1" onchange="updateForm()">
+                            <label for="topnews-app-1">TopNews App Position 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-app-2" value="topnews-app-2" onchange="updateForm()">
+                            <label for="topnews-app-2">TopNews App Position 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="ticker-portal" value="ticker-portal" onchange="updateForm()">
+                            <label for="ticker-portal">Ticker Portal</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="diskussionsteaser" value="diskussionsteaser" onchange="updateForm()">
+                            <label for="diskussionsteaser">Diskussionsteaser</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="searchad-app" value="searchad-app" onchange="updateForm()">
+                            <label for="searchad-app">SearchAd App (Anzeige in der Suchfunktion)</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>App-Bereiche</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="community" value="community" onchange="updateForm()">
+                            <label for="community">Community</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="watchlist" value="watchlist" onchange="updateForm()">
+                            <label for="watchlist">Watchlist</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="portfolio" value="portfolio" onchange="updateForm()">
+                            <label for="portfolio">Portfolio</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="boerse" value="boerse" onchange="updateForm()">
+                            <label for="boerse">Börse</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="diskussion" value="diskussion" onchange="updateForm()">
+                            <label for="diskussion">Diskussion</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>News & Info</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news" value="news" onchange="updateForm()">
+                            <label for="news">News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news-favoriten" value="news-favoriten" onchange="updateForm()">
+                            <label for="news-favoriten">News Favoriten</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="news-fuer-dich" value="news-fuer-dich" onchange="updateForm()">
+                            <label for="news-fuer-dich">News für dich</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="nutzerkommentare" value="nutzerkommentare" onchange="updateForm()">
+                            <label for="nutzerkommentare">Nutzerkommentare</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="suchergebnisse" value="suchergebnisse" onchange="updateForm()">
+                            <label for="suchergebnisse">Suchergebnisse</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="info-popup" value="info-popup" onchange="updateForm()">
+                            <label for="info-popup">Info-Pop Up</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="notizen" value="notizen" onchange="updateForm()">
+                            <label for="notizen">Notizen</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Timeline</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline1" value="timeline1" onchange="updateForm()">
+                            <label for="timeline1">Timeline 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline2" value="timeline2" onchange="updateForm()">
+                            <label for="timeline2">Timeline 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline3" value="timeline3" onchange="updateForm()">
+                            <label for="timeline3">Timeline 3</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline4" value="timeline4" onchange="updateForm()">
+                            <label for="timeline4">Timeline 4</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="timeline5" value="timeline5" onchange="updateForm()">
+                            <label for="timeline5">Timeline 5</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Spezial-Formate</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="aktientrends" value="aktientrends" onchange="updateForm()">
+                            <label for="aktientrends">Aktientrends</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="widget" value="widget" onchange="updateForm()">
+                            <label for="widget">Widget</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="kontextmenu" value="kontextmenu" onchange="updateForm()">
+                            <label for="kontextmenu">Kontextmenü</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="hashtag" value="hashtag" onchange="updateForm()">
+                            <label for="hashtag">Hashtag</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Push-Benachrichtigungen</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push" value="app-push" onchange="updateForm()">
+                            <label for="app-push">App-Push Hauptversand</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push-retargeting1" value="app-push-retargeting1" onchange="updateForm()">
+                            <label for="app-push-retargeting1">App-Push Retargeting 1</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="app-push-retargeting2" value="app-push-retargeting2" onchange="updateForm()">
+                            <label for="app-push-retargeting2">App-Push Retargeting 2</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="web-push" value="web-push" onchange="updateForm()">
+                            <label for="web-push">Web-Push</label>
+                        </div>
+                    </div>
+
+                    <div class="werbemittel-group">
+                        <h3>Web-Werbemittel</h3>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="topnews-web" value="topnews-web" onchange="updateForm()">
+                            <label for="topnews-web">Top News (Web)</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="content-news" value="content-news" onchange="updateForm()">
+                            <label for="content-news">Content News</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="banner-ad" value="banner-ad" onchange="updateForm()">
+                            <label for="banner-ad">Banner Ad</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="ticker-web" value="ticker-web" onchange="updateForm()">
+                            <label for="ticker-web">Ticker (Web)</label>
+                        </div>
+                        <div class="werbemittel-item">
+                            <input type="checkbox" id="redaktioneller-hinweis" value="redaktioneller-hinweis" onchange="updateForm()">
+                            <label for="redaktioneller-hinweis">Redaktioneller Werbehinweis</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Form Section -->
+                <div id="dynamicForm" style="display: none;">
+                    <div class="form-section">
+                        <h3>Gemeinsame Einstellungen</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="zielUrl">Ziel-URL *</label>
+                                <input type="url" id="zielUrl" placeholder="https://www.boersennews.de/..." 
+                                       value="https://www.boersennews.de/mobile/news/feed/newsId/4827183">
+                            </div>
+                            <div class="form-group">
+                                <label for="wertpapier">Wertpapier (ISIN/WKN)</label>
+                                <input type="text" id="wertpapier" placeholder="ISIN oder WKN">
+                            </div>
+                            <div class="form-group">
+                                <label for="isinConfirm" style="color: #d32f2f;">ISIN bestätigen (bitte prüfen) *</label>
+                                <input type="text" id="isinConfirm" placeholder="ISIN eingeben (z.B. DE0005190003)" 
+                                       style="border: 2px solid #d32f2f;" 
+                                       oninput="validateISIN(this)">
+                                <small id="isinError" style="color: #d32f2f; display: none;">ISIN muss 12 Zeichen haben (2 Buchstaben + 10 Zeichen)</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="titel">Titel</label>
+                                <input type="text" id="titel" placeholder="Werbemittel-Titel">
+                            </div>
+                            <div class="form-group">
+                                <label for="text">Text</label>
+                                <textarea id="text" rows="3" placeholder="Werbetext"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="kunde">Kunde</label>
+                                <input type="text" id="kunde" placeholder="Kunde/Auftraggeber" value="MediaFeed">
+                            </div>
+                            <div class="form-group">
+                                <label for="preis">Preis</label>
+                                <input type="text" id="preis" placeholder="z.B. 450€">
+                            </div>
+                            <div class="form-group">
+                                <label for="rechnungsnummer">Rechnungsnummer (optional)</label>
+                                <input type="text" id="rechnungsnummer" placeholder="z.B. RE-2025-001">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specific Settings -->
+                    <div id="specificSettings" class="form-section" style="display: none;">
+                        <h3>Spezifische Einstellungen</h3>
+                        <div id="specificFormContent"></div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section">
+                        <h3>Vorschau der konfigurierten Werbemittel</h3>
+                        <div id="previewContent">
+                            <p style="color: #6c757d;">Wählen Sie Werbemittel aus, um die Vorschau zu sehen.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div>
+                    <span id="selectedCount">0</span> Werbemittel ausgewählt
+                </div>
+                <div>
+                    <button class="btn btn-success" onclick="saveWerbemittel()">Werbemittel aktivieren</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Werbemittel Configuration - Complete list from requirements
+        const werbemittelConfig = {
+            'topnews1': {
+                name: 'Top-News',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe', 'position'],
+                defaults: {
+                    position: 1,
+                    zeitraum: '08:00 - 22:00',
+                    hintergrundfarbe: '#FF6B00',
+                    textfarbe: '#FFFFFF'
+                }
+            },
+            'topnews2': {
+                name: 'Top-News 2',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe', 'position'],
+                defaults: {
+                    position: 2,
+                    zeitraum: '08:00 - 22:00',
+                    hintergrundfarbe: '#007BFF',
+                    textfarbe: '#FFFFFF'
+                }
+            },
+            'community': {
+                name: 'Community',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'watchlist': {
+                name: 'Watchlist',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'portfolio': {
+                name: 'Portfolio',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'news-fuer-dich': {
+                name: 'News für dich',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'diskussion': {
+                name: 'Diskussion',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'nutzerkommentare': {
+                name: 'Nutzerkommentare',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'news': {
+                name: 'News',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'news-favoriten': {
+                name: 'News Favoriten',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'boerse': {
+                name: 'Börse',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'widget': {
+                name: 'Widget',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'notizen': {
+                name: 'Notizen',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'suchergebnisse': {
+                name: 'Suchergebnisse',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'info-popup': {
+                name: 'Info-Pop Up',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'timeline1': {
+                name: 'Timeline 1',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'timeline2': {
+                name: 'Timeline 2',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'timeline3': {
+                name: 'Timeline 3',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'timeline4': {
+                name: 'Timeline 4',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'timeline5': {
+                name: 'Timeline 5',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'kontextmenu': {
+                name: 'Kontextmenü',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'hashtag': {
+                name: 'Hashtag',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'bubble': {
+                name: 'Bubble',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe'],
+                defaults: {
+                    zeitraum: '24h',
+                    anzeigeDauer: '5s'
+                }
+            },
+            'aktientrends': {
+                name: 'Aktientrends',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
+            },
+            'floating': {
+                name: 'Floating',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe'],
+                defaults: {
+                    anzeigeHaeufigkeit: '1x täglich',
+                    anzeigeDauer: '5 Sekunden'
+                }
+            },
+            'app-push': {
+                name: 'App-Push Hauptversand',
+                fields: ['empfaengerkreis', 'testgeraete', 'feed', 'mobileZielUrl', 'wertpapier', 'kunde', 'werbung', 'versandzeit', 'titel', 'nachricht', 'bild'],
+                defaults: {
+                    empfaengerkreis: 'Einzelne Testgeräte',
+                    feed: 'Werbung (Hot Stocks)',
+                    versandzeit: new Date().toISOString().slice(0, 16)
+                }
+            },
+            'app-push-retargeting1': {
+                name: 'App-Push Retargeting 1',
+                fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
+                defaults: {
+                    versandzeit: new Date().toISOString().slice(0, 16)
+                }
+            },
+            'app-push-retargeting2': {
+                name: 'App-Push Retargeting 2',
+                fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
+                defaults: {
+                    versandzeit: new Date().toISOString().slice(0, 16)
+                }
+            },
+            'web-push': {
+                name: 'Web-Push',
+                fields: ['empfaenger', 'versandzeit', 'titel', 'text', 'url', 'bild', 'username'],
+                defaults: {
+                    empfaenger: ['01'],
+                    versandzeit: new Date().toISOString().slice(0, 16)
+                }
+            },
+            'topnews-web': {
+                name: 'Top News (Web)',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+                defaults: {
+                    position: 1,
+                    zeitraum: '08:00 - 22:00'
+                }
+            },
+            'content-news': {
+                name: 'Content News',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'banner-ad': {
+                name: 'Banner Ad',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'platzierung'],
+                defaults: {}
+            },
+            'ticker-web': {
+                name: 'Ticker (Web)',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'redaktioneller-hinweis': {
+                name: 'Redaktioneller Werbehinweis',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            // Standard App Werbemittel matching daily list
+            '25-android-ios-tg3': {
+                name: '25% Android+IOS App TG 3',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            '25-android-ios-tg4': {
+                name: '25% Android+IOS App TG 4',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'watchlist-teaser': {
+                name: 'Watchlist-Teaser Android-IOS',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'floatingbanner': {
+                name: 'FloatingBanner',
+                fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            '25-android-ios-ret': {
+                name: '25% Android+IOS App inkl. Ret.',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'huawei-app': {
+                name: 'Huawei-App',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'browser-push': {
+                name: 'Browser-Push',
+                fields: ['zielUrl', 'titel', 'text', 'zeitraum'],
+                defaults: {}
+            },
+            'bn-newsletter': {
+                name: 'BN-Newsletter',
+                fields: ['zielUrl', 'titel', 'text', 'zeitraum'],
+                defaults: {}
+            },
+            'performance-teaser': {
+                name: 'Performance Teaser',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'navigations-bubble': {
+                name: 'Navigations Bubble',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'topnews-app-1': {
+                name: 'TopNews App Position 1',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+                defaults: { position: 1 }
+            },
+            'topnews-app-2': {
+                name: 'TopNews App Position 2',
+                fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+                defaults: { position: 2 }
+            },
+            'ticker-portal': {
+                name: 'Ticker Portal',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'diskussionsteaser': {
+                name: 'Diskussionsteaser',
+                fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            },
+            'searchad-app': {
+                name: 'SearchAd App (Anzeige in der Suchfunktion)',
+                fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+                defaults: {}
+            }
+        };
+
+        // Templates
+        const templates = {
+            'aktien-standard': ['topnews1', 'aktientrends', 'watchlist'],
+            'breaking-news': ['bubble', 'floating', 'topnews1'],
+            'premium': ['topnews1', 'topnews2', 'bubble', 'floating']
+        };
+
+        // Current article data
+        let currentArticle = {};
+        
+        // ISIN Validation Function
+        function validateISIN(input) {
+            const value = input.value.trim();
+            const errorElement = document.getElementById('isinError');
+            
+            if (value === '') {
+                input.style.borderColor = '#d32f2f';
+                errorElement.style.display = 'none';
+                return false;
+            }
+            
+            // ISIN format: 2 letters + 10 alphanumeric characters
+            const isinRegex = /^[A-Z]{2}[A-Z0-9]{10}$/;
+            
+            if (isinRegex.test(value)) {
+                input.style.borderColor = '#4caf50';
+                errorElement.style.display = 'none';
+                return true;
+            } else {
+                input.style.borderColor = '#d32f2f';
+                errorElement.style.display = 'block';
+                return false;
+            }
+        }
+
+        // Page Navigation
+        function switchPage(page) {
+            // Update tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+
+            if (page === 'news') {
+                document.getElementById('newsPage').classList.add('active');
+            } else if (page === 'reporting') {
+                document.getElementById('reportingPage').classList.add('active');
+                // Always load year data when switching to reporting if not already loaded
+                const tbody = document.getElementById('reportingTableBody');
+                if (!tbody.hasChildNodes()) {
+                    loadYear();
+                }
+            }
+        }
+
+        // Modal Functions
+        function openWerbemittelModal(title, isin, wkn, company) {
+            currentArticle = { title, isin, wkn, company };
+            
+            // Pre-fill form with article data
+            setTimeout(() => {
+                document.getElementById('titel').value = title;
+                document.getElementById('wertpapier').value = isin;
+                document.getElementById('isinConfirm').value = isin;
+                validateISIN(document.getElementById('isinConfirm'));
+            }, 100);
+            
+            document.getElementById('werbemittelModal').style.display = 'block';
+        }
+
+        function closeWerbemittelModal() {
+            document.getElementById('werbemittelModal').style.display = 'none';
+        }
+
+        // Template Loading
+        function loadTemplate(templateName) {
+            if (!templateName) return;
+            
+            // Deselect all
+            deselectAll();
+            
+            // Select template items
+            const items = templates[templateName];
+            items.forEach(item => {
+                const checkbox = document.getElementById(item);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+            
+            updateForm();
+        }
+
+        // Selection Functions
+        function selectAll() {
+            const checkboxes = document.querySelectorAll('.werbemittel-item input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = true);
+            updateForm();
+        }
+
+        function deselectAll() {
+            const checkboxes = document.querySelectorAll('.werbemittel-item input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+            updateForm();
+        }
+
+        // Form Update Function
+        function updateForm() {
+            const selectedItems = getSelectedItems();
+            const count = selectedItems.length;
+            
+            // Update count
+            document.getElementById('selectedCount').textContent = count;
+            
+            // Show/hide form
+            const formDiv = document.getElementById('dynamicForm');
+            if (count > 0) {
+                formDiv.style.display = 'block';
+                updateSpecificSettings(selectedItems);
+                updatePreview(selectedItems);
+            } else {
+                formDiv.style.display = 'none';
+            }
+        }
+
+        // Get Selected Items
+        function getSelectedItems() {
+            const checkboxes = document.querySelectorAll('.werbemittel-item input[type="checkbox"]:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        // Update Specific Settings
+        function updateSpecificSettings(selectedItems) {
+            const container = document.getElementById('specificFormContent');
+            const specificSection = document.getElementById('specificSettings');
+            container.innerHTML = '';
+            
+            // Check if we need specific settings
+            const needsPosition = selectedItems.some(item => item.includes('topnews'));
+            const needsImage = selectedItems.some(item => ['topnews', 'bubble', 'timeline'].some(type => item.includes(type)));
+            const needsSpecial = selectedItems.includes('bubble') || selectedItems.includes('floating');
+            
+            if (needsPosition || needsImage || needsSpecial) {
+                specificSection.style.display = 'block';
+                
+                let html = '<div class="form-grid">';
+                
+                if (needsPosition) {
+                    html += `
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <select id="position">
+                                <option value="1">Position 1</option>
+                                <option value="2">Position 2</option>
+                                <option value="3">Position 3</option>
+                                <option value="4">Position 4</option>
+                                <option value="5">Position 5</option>
+                            </select>
+                        </div>
+                    `;
+                }
+                
+                if (needsImage) {
+                    html += `
+                        <div class="form-group">
+                            <label for="bildUrl">Bild-URL</label>
+                            <input type="url" id="bildUrl" placeholder="https://media.boersennews.de/...">
+                        </div>
+                    `;
+                }
+                
+                if (selectedItems.includes('bubble')) {
+                    html += `
+                        <div class="form-group">
+                            <label for="bubbleName">Bubble Name anzeigen</label>
+                            <select id="bubbleName">
+                                <option value="ja">Ja</option>
+                                <option value="nein">Nein</option>
+                            </select>
+                        </div>
+                    `;
+                }
+                
+                // Check for push notifications
+                const hasAppPush = selectedItems.some(item => item.startsWith('app-push'));
+                const hasWebPush = selectedItems.includes('web-push');
+                const needsWeb = selectedItems.some(item => item.includes('web') || item.includes('banner') || item.includes('ticker') || item.includes('content'));
+                
+                if (hasAppPush) {
+                    html += `
+                        <div style="background-color: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h3 style="color: #1976d2; margin-bottom: 15px; border-bottom: 2px solid #1976d2; padding-bottom: 10px;">Push-Benachrichtigungen Einstellungen</h3>
+                        <div class="form-group">
+                            <label for="empfaengerkreis">Empfängerkreis</label>
+                            <select id="empfaengerkreis">
+                                <option value="test">Einzelne Testgeräte</option>
+                                <option value="all">Alle Nutzer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="testgeraete">Testgeräte</label>
+                            <input type="text" id="testgeraete" placeholder="t70b: Samsung" value="t70b: Samsung">
+                        </div>
+                        <div class="form-group">
+                            <label for="feed">Feed</label>
+                            <select id="feed">
+                                <option value="werbung">Werbung (Hot Stocks)</option>
+                                <option value="news">News Feed</option>
+                                <option value="meine-watchlist">Meine Watchlist</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mobileZielUrl">Mobile Ziel-URL</label>
+                            <input type="url" id="mobileZielUrl" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="wertpapier">Wertpapier (optional)</label>
+                            <select id="wertpapier">
+                                <option value="">Wählen Sie ein Wertpapier</option>
+                                <option value="DE0005190003">BMW</option>
+                                <option value="DE000BAY0017">Bayer</option>
+                                <option value="DE0008404005">Allianz</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="werbung">Werbung/Anzeige</label>
+                            <input type="checkbox" id="werbung" style="width: auto; margin-left: 10px;">
+                        </div>
+                        <div class="form-group">
+                            <label for="versandzeit">Versandzeit</label>
+                            <input type="datetime-local" id="versandzeit" value="${new Date().toISOString().slice(0, 16)}">
+                        </div>
+                        <div class="form-group">
+                            <label for="titel">Titel</label>
+                            <input type="text" id="titel" placeholder="z.Bsp. Eilmeldung">
+                        </div>
+                        <div class="form-group">
+                            <label for="nachricht">Nachricht</label>
+                            <textarea id="nachricht" rows="2" placeholder="z.Bsp. DAX steigt auf über 10.000 Punkte"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="bild">Bild (optional) absoluter Pfad</label>
+                            <input type="text" id="bild" placeholder="z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg">
+                        </div>
+                    `;
+                    
+                    if (selectedItems.includes('app-push-retargeting1')) {
+                        html += `
+                            <div style="border-top: 1px solid #90caf9; margin-top: 20px; padding-top: 15px;">
+                                <h4 style="color: #1565c0;">Retargeting 1</h4>
+                                <div class="form-group">
+                                    <label for="retargeting1_versandzeit">Versandzeit</label>
+                                    <input type="datetime-local" id="retargeting1_versandzeit" value="${new Date().toISOString().slice(0, 16)}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting1_titel">Titel</label>
+                                    <input type="text" id="retargeting1_titel" placeholder="z.Bsp. Eilmeldung">
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting1_nachricht">Nachricht</label>
+                                    <textarea id="retargeting1_nachricht" rows="2" placeholder="z.Bsp. DAX steigt auf über 10.000 Punkte"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting1_bild">Bild (optional)</label>
+                                    <input type="text" id="retargeting1_bild" placeholder="z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg">
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    if (selectedItems.includes('app-push-retargeting2')) {
+                        html += `
+                            <div style="border-top: 1px solid #90caf9; margin-top: 20px; padding-top: 15px;">
+                                <h4 style="color: #1565c0;">Retargeting 2</h4>
+                                <div class="form-group">
+                                    <label for="retargeting2_versandzeit">Versandzeit</label>
+                                    <input type="datetime-local" id="retargeting2_versandzeit" value="${new Date().toISOString().slice(0, 16)}">
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting2_titel">Titel</label>
+                                    <input type="text" id="retargeting2_titel" placeholder="z.Bsp. Eilmeldung">
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting2_nachricht">Nachricht</label>
+                                    <textarea id="retargeting2_nachricht" rows="2" placeholder="z.Bsp. DAX steigt auf über 10.000 Punkte"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="retargeting2_bild">Bild (optional)</label>
+                                    <input type="text" id="retargeting2_bild" placeholder="z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg">
+                                </div>
+                            </div>
+                        `;
+                    }
+                    
+                    html += `</div>`; // Close push notification container
+                } else if (hasWebPush) {
+                    html += `
+                        <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h3 style="color: #2e7d32; margin-bottom: 15px; border-bottom: 2px solid #2e7d32; padding-bottom: 10px;">Web-Push Einstellungen</h3>
+                        <div class="form-group">
+                            <label for="empfaenger">Empfänger</label>
+                            <div style="display: flex; gap: 10px;">
+                                <label><input type="checkbox" id="empfaenger01" value="01" checked> 01</label>
+                                <label><input type="checkbox" id="empfaenger02" value="02"> 02</label>
+                                <label><input type="checkbox" id="empfaenger03" value="03"> 03</label>
+                                <label><input type="checkbox" id="empfaenger04" value="04"> 04</label>
+                            </div>
+                            <small style="color: #666;">Valide Empfänger insgesamt 499848 (von: 822890)</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="versandzeit">Versandzeit</label>
+                            <input type="datetime-local" id="versandzeit" value="${new Date().toISOString().slice(0, 16)}">
+                        </div>
+                        <div class="form-group">
+                            <label for="titel">Title</label>
+                            <input type="text" id="titel" placeholder="Titel der Meldung">
+                        </div>
+                        <div class="form-group">
+                            <label for="text">Text</label>
+                            <textarea id="text" rows="2" placeholder="Text der Meldung"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="url">URL</label>
+                            <input type="url" id="url" placeholder="Zielseite der Meldung">
+                        </div>
+                        <div class="form-group">
+                            <label for="bild">Bild</label>
+                            <input type="url" id="bild" placeholder="Bild Url (Optional)">
+                        </div>
+                        <div class="form-group">
+                            <label for="username">Username</label>
+                            <input type="text" id="username" placeholder="Username (Optional nur für Testversand)">
+                        </div>
+                    </div>`;
+                }
+                
+                html += `
+                    <div class="form-group">
+                        <label for="zeitraumVon">Zeitraum von</label>
+                        <input type="datetime-local" id="zeitraumVon" value="2025-07-08T08:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="zeitraumBis">Zeitraum bis</label>
+                        <input type="datetime-local" id="zeitraumBis" value="2025-07-08T22:00">
+                    </div>
+                `;
+                
+                if (!hasAppPush && !hasWebPush) {
+                    html += `
+                        <div class="form-group">
+                            <label>Hintergrundfarbe</label>
+                            <div class="color-input-group">
+                                <input type="text" id="hintergrundfarbe" value="#FF6B00" placeholder="#FF6B00">
+                                <div class="color-preview" id="bgColorPreview" style="background-color: #FF6B00;"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Textfarbe</label>
+                            <div class="color-input-group">
+                                <input type="text" id="textfarbe" value="#FFFFFF" placeholder="#FFFFFF">
+                                <div class="color-preview" id="textColorPreview" style="background-color: #FFFFFF;"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                html += '</div>';
+                container.innerHTML = html;
+                
+                // Add color preview functionality
+                if (document.getElementById('hintergrundfarbe')) {
+                    document.getElementById('hintergrundfarbe').addEventListener('input', function(e) {
+                        document.getElementById('bgColorPreview').style.backgroundColor = e.target.value;
+                    });
+                }
+                if (document.getElementById('textfarbe')) {
+                    document.getElementById('textfarbe').addEventListener('input', function(e) {
+                        document.getElementById('textColorPreview').style.backgroundColor = e.target.value;
+                    });
+                }
+            } else {
+                specificSection.style.display = 'none';
+            }
+        }
+
+        // Update Preview
+        function updatePreview(selectedItems) {
+            const container = document.getElementById('previewContent');
+            
+            if (selectedItems.length === 0) {
+                container.innerHTML = '<p style="color: #6c757d;">Wählen Sie Werbemittel aus, um die Vorschau zu sehen.</p>';
+                return;
+            }
+            
+            let html = '';
+            selectedItems.forEach(item => {
+                const config = werbemittelConfig[item];
+                if (config) {
+                    html += `
+                        <div class="preview-item">
+                            <h4>${config.name} <span class="status-badge status-active">Aktiv</span></h4>
+                            <div class="preview-details">
+                                <strong>URL:</strong> ${document.getElementById('zielUrl').value || 'Nicht gesetzt'}<br>
+                                <strong>Titel:</strong> ${document.getElementById('titel').value || 'Nicht gesetzt'}<br>
+                                <strong>Zeitraum:</strong> ${config.defaults?.zeitraum || '08:00 - 22:00'}<br>
+                                ${config.defaults?.position ? `<strong>Position:</strong> ${config.defaults.position}<br>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Save Function
+        function saveWerbemittel() {
+            const selectedItems = getSelectedItems();
+            if (selectedItems.length === 0) {
+                alert('Bitte wählen Sie mindestens ein Werbemittel aus.');
+                return;
+            }
+            
+            // Validate ISIN if provided
+            const isinInput = document.getElementById('isinConfirm');
+            if (isinInput && isinInput.value && !validateISIN(isinInput)) {
+                alert('Bitte prüfen Sie die ISIN. Format: 2 Buchstaben + 10 Zeichen (z.B. DE0005190003)');
+                isinInput.focus();
+                return;
+            }
+            
+            // Get the form values
+            const kundeValue = document.getElementById('kunde').value || '';
+            const preisValue = document.getElementById('preis').value || '';
+            const rechnungsnummer = document.getElementById('rechnungsnummer').value || '';
+            
+            // Get chosen date from form or use today
+            const now = new Date();
+            const targetDate = document.getElementById('zeitraumVon') ? 
+                new Date(document.getElementById('zeitraumVon').value) : now;
+            const targetDateStr = targetDate.toLocaleDateString('de-DE');
+            const timeStr = targetDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+            
+            // Switch to reporting page to ensure table is loaded
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelector('.nav-tab:nth-child(2)').classList.add('active');
+            document.getElementById('newsPage').classList.remove('active');
+            document.getElementById('reportingPage').classList.add('active');
+            
+            // Load the year if not already loaded
+            if (!document.getElementById('reportingTableBody').hasChildNodes()) {
+                loadYear();
+            }
+            
+            // Find today's rows in the calendar
+            const tbody = document.getElementById('reportingTableBody');
+            const rows = tbody.getElementsByTagName('tr');
+            
+            // Find the matching werbemittel and update them
+            selectedItems.forEach(item => {
+                const config = werbemittelConfig[item];
+                const werbemittelName = config.name;
+                let updated = false;
+                
+                // Determine the channel
+                let kanal = 'App';
+                if (item.includes('push')) kanal = 'Push';
+                else if (item.includes('web') || item.includes('banner') || item.includes('ticker') || item.includes('content') || item.includes('redaktioneller')) kanal = 'Web';
+                
+                // Search for matching werbemittel in today's rows
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row.cells.length > 13) {
+                        const dateCell = row.cells[1];
+                        const werbemittelCell = row.cells[13];
+                        const werbemittelLink = werbemittelCell.querySelector('a');
+                        
+                        if (dateCell && dateCell.textContent === targetDateStr && 
+                            werbemittelLink && werbemittelLink.textContent === werbemittelName) {
+                            
+                            // Update the row with new data
+                            row.cells[3].textContent = timeStr; // Zeit
+                            row.cells[4].textContent = kundeValue; // Kunde
+                            row.cells[5].textContent = preisValue; // Preis
+                            row.cells[6].textContent = kundeValue ? '1' : ''; // FC
+                            row.cells[7].textContent = kundeValue ? 'A' : ''; // Wert
+                            row.cells[8].textContent = 'Ja'; // BaFin geprüft
+                            
+                            // Update status and checkbox
+                            row.cells[17].innerHTML = '<span style="color: #28a745;">Aktiv</span>';
+                            const checkbox = row.querySelector('.werbemittel-checkbox');
+                            if (checkbox) {
+                                checkbox.checked = true;
+                            }
+                            
+                            // Add article data if available
+                            if (currentArticle.isin) row.cells[14].textContent = currentArticle.isin;
+                            if (currentArticle.company) row.cells[15].textContent = currentArticle.company;
+                            if (currentArticle.title) row.cells[16].textContent = currentArticle.title;
+                            
+                            // Add invoice number
+                            if (row.cells[19]) row.cells[19].textContent = rechnungsnummer;
+                            
+                            updated = true;
+                            break;
+                        }
+                    }
+                }
+                
+                // If not found in existing rows, add a new row for today
+                if (!updated) {
+                    // Find insertion point (after today's header)
+                    let insertIndex = -1;
+                    for (let i = 0; i < rows.length; i++) {
+                        if (rows[i].className === 'calendar-day-row' && 
+                            rows[i].cells[0].textContent.includes(targetDateStr)) {
+                            insertIndex = i + 1;
+                            // Find the last row for this date
+                            while (insertIndex < rows.length && 
+                                   rows[insertIndex].className !== 'calendar-day-row') {
+                                insertIndex++;
+                            }
+                            break;
+                        }
+                    }
+                    
+                    if (insertIndex !== -1) {
+                        const newRow = tbody.insertRow(insertIndex);
+                        const rowNum = newRow.previousSibling ? 
+                            parseInt(newRow.previousSibling.cells[0].textContent) + 1 : 1;
+                        
+                        // Color based on channel
+                        let kanalColor = '';
+                        if (kanal === 'Push') kanalColor = 'background-color: #e3f2fd;';
+                        else if (kanal === 'Web') kanalColor = 'background-color: #e8f5e9;';
+                        
+                        newRow.innerHTML = `
+                            <td>${rowNum}</td>
+                            <td>${targetDateStr}</td>
+                            <td>${rowNum}</td>
+                            <td class="editable" contenteditable="true">${timeStr}</td>
+                            <td class="editable" contenteditable="true">${kundeValue}</td>
+                            <td class="editable" contenteditable="true">${preisValue}</td>
+                            <td class="editable" contenteditable="true">${kundeValue ? '1' : ''}</td>
+                            <td class="editable" contenteditable="true">${kundeValue ? 'A' : ''}</td>
+                            <td class="editable" contenteditable="true">Ja</td>
+                            <td style="${kanalColor}">${kanal}</td>
+                            <td class="editable" contenteditable="true">${kanal}</td>
+                            <td class="editable" contenteditable="true">1</td>
+                            <td class="editable" contenteditable="true">-</td>
+                            <td><a href="#" onclick="openWerbemittelFromReporting('${werbemittelName}', '${targetDateStr}'); return false;" style="color: #007bff; text-decoration: none;">${werbemittelName}</a></td>
+                            <td class="editable" contenteditable="true">${currentArticle.isin || '-'}</td>
+                            <td class="editable" contenteditable="true">${currentArticle.company || '-'}</td>
+                            <td class="editable" contenteditable="true">${currentArticle.title || '-'}</td>
+                            <td style="text-align: center;">
+                                <span style="color: #28a745;">Aktiv</span>
+                            </td>
+                            <td class="editable" contenteditable="true">HM</td>
+                            <td class="editable" contenteditable="true">${rechnungsnummer}</td>
+                            <td class="editable" contenteditable="true">-</td>
+                            <td class="editable" contenteditable="true">-</td>
+                            <td style="text-align: center;">
+                                <input type="checkbox" class="werbemittel-checkbox" 
+                                       checked
+                                       data-date="${targetDateStr}" 
+                                       data-werbemittel="${werbemittelName}"
+                                       onchange="updateRowStatus(this)">
+                            </td>
+                        `;
+                    }
+                }
+            });
+            
+            // Save to localStorage
+            saveReportingData();
+            
+            alert(`${selectedItems.length} Werbemittel erfolgreich aktiviert!`);
+            closeWerbemittelModal();
+        }
+
+        // Export Function
+        function exportReport() {
+            const table = document.getElementById('reportingTable');
+            const rows = table.querySelectorAll('tr');
+            let csvContent = '';
+            
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td, th');
+                const rowData = Array.from(cells).map(cell => `"${cell.textContent.trim()}"`);
+                csvContent += rowData.join(',') + '\n';
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `werbemittel_report_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        // Weekly Templates
+        const weeklyTemplates = {
+            'Montag': [
+                { kunde: '', werbemittel: '25% Android+IOS App inkl. Ret.', preis: '0', aktiv: true },
+                { kunde: '', werbemittel: '25% Android+IOS App inkl. Ret.', preis: '0', aktiv: true },
+                { kunde: '', werbemittel: 'Huawei-App', preis: '0', aktiv: true },
+                { kunde: '', werbemittel: 'Browser-Push', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'BN-Newsletter', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'Aktientrends', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'Performance Teaser', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'Navigations Bubble', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'TopNews App Position 1', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'TopNews App Position 2', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'Ticker Portal', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'Diskussionsteaser', preis: '0', aktiv: false },
+                { kunde: '', werbemittel: 'SearchAd App (Anzeige in der Suchfunktion)', preis: '0', aktiv: false }
+            ]
+        };
+
+        // Daily werbemittel list - only 17 standard items
+        const dailyWerbemittel = [
+            { kunde: '', werbemittel: '25% Android+IOS App TG 3', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: '25% Android+IOS App TG 4', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Watchlist-Teaser Android-IOS', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'FloatingBanner', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: '25% Android+IOS App inkl. Ret.', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: '25% Android+IOS App inkl. Ret.', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Huawei-App', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Browser-Push', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'BN-Newsletter', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Aktientrends', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Performance Teaser', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Navigations Bubble', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'TopNews App Position 1', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'TopNews App Position 2', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Ticker Portal', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'Diskussionsteaser', preis: '', kanal: 'App' },
+            { kunde: '', werbemittel: 'SearchAd App (Anzeige in der Suchfunktion)', preis: '', kanal: 'App' }
+        ];
+
+        // Load year data with lazy loading
+        let currentLoadedDate = null;
+        let isLoading = false;
+        
+        function loadYear(append = false) {
+            const year = document.getElementById('yearSelect').value;
+            const tbody = document.getElementById('reportingTableBody');
+            
+            if (!append) {
+                tbody.innerHTML = '';
+                currentLoadedDate = null;
+            }
+            
+            // Start from today or continue from last loaded date
+            const today = new Date();
+            let startDate;
+            
+            if (currentLoadedDate) {
+                startDate = new Date(currentLoadedDate);
+                startDate.setDate(startDate.getDate() + 1);
+            } else {
+                startDate = new Date(year, today.getMonth(), today.getDate());
+                // If we're looking at a past year, start from January
+                if (year < today.getFullYear()) {
+                    startDate = new Date(year, 0, 1);
+                }
+            }
+            
+            // Load only 30 days at a time
+            const endDate = new Date(startDate);
+            endDate.setDate(endDate.getDate() + 30);
+            
+            // Don't exceed year end
+            const yearEnd = new Date(year, 11, 31);
+            if (endDate > yearEnd) {
+                endDate.setTime(yearEnd.getTime());
+            }
+            
+            let currentDate = new Date(startDate);
+            const weekdays = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+            
+            while (currentDate <= endDate) {
+                const dateStr = currentDate.toLocaleDateString('de-DE');
+                const weekday = weekdays[currentDate.getDay()];
+                
+                // Add day header row
+                const dayRow = tbody.insertRow();
+                dayRow.className = 'calendar-day-row';
+                const isToday = currentDate.toDateString() === today.toDateString();
+                dayRow.innerHTML = `
+                    <td colspan="23" style="font-weight: bold; background-color: ${isToday ? '#ffeaa7' : '#e9ecef'};">
+                        ${dateStr} ${weekday} ${isToday ? ' - HEUTE' : ''}
+                    </td>
+                `;
+                
+                // Add data attribute for filtering
+                dayRow.setAttribute('data-month', currentDate.getMonth());
+                dayRow.setAttribute('data-date', currentDate.toISOString());
+                
+                // Add werbemittel rows for this day
+                let rowNum = 1;
+                dailyWerbemittel.forEach((item, index) => {
+                    const row = tbody.insertRow();
+                    const isMonday = currentDate.getDay() === 1;
+                    const isActive = false; // Start with all inactive
+                    
+                    // Color based on channel
+                    let kanalColor = '';
+                    if (item.kanal === 'Push') kanalColor = 'background-color: #e3f2fd;';
+                    else if (item.kanal === 'Web') kanalColor = 'background-color: #e8f5e9;';
+                    
+                    row.innerHTML = `
+                        <td>${rowNum++}</td>
+                        <td>${dateStr}</td>
+                        <td>${rowNum - 1}</td>
+                        <td class="editable" contenteditable="true">17:00</td>
+                        <td class="editable" contenteditable="true">${item.kunde}</td>
+                        <td class="editable" contenteditable="true">${item.preis}</td>
+                        <td class="editable" contenteditable="true">${item.kunde ? '1' : ''}</td>
+                        <td class="editable" contenteditable="true">${item.kunde === 'Bullvestor' ? 'A' : ''}</td>
+                        <td class="editable" contenteditable="true">${isActive ? 'Ja' : ''}</td>
+                        <td style="${kanalColor}">${item.kanal}</td>
+                        <td class="editable" contenteditable="true">${item.kanal}</td>
+                        <td class="editable" contenteditable="true">${index < 4 ? '1' : ''}</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td><a href="#" onclick="openWerbemittelFromReporting('${item.werbemittel}', '${dateStr}'); return false;" style="color: #007bff; text-decoration: none;">${item.werbemittel}</a></td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td style="text-align: center;">
+                            <span style="color: ${isActive ? '#28a745' : '#dc3545'};">${isActive ? 'Aktiv' : 'Inaktiv'}</span>
+                        </td>
+                        <td class="editable" contenteditable="true">System</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td class="editable" contenteditable="true">-</td>
+                        <td style="text-align: center;">
+                            <input type="checkbox" class="werbemittel-checkbox" 
+                                   ${isActive ? 'checked' : ''} 
+                                   data-date="${dateStr}" 
+                                   data-werbemittel="${item.werbemittel}"
+                                   onchange="updateRowStatus(this)">
+                        </td>
+                    `;
+                    
+                    // Add data attribute for filtering
+                    row.setAttribute('data-month', currentDate.getMonth());
+                    row.setAttribute('data-date', currentDate.toISOString());
+                });
+                
+                // Move to next day
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            // Update last loaded date
+            currentLoadedDate = new Date(endDate);
+            
+            // Add load more button if not at year end
+            if (endDate < yearEnd) {
+                const loadMoreRow = tbody.insertRow();
+                loadMoreRow.innerHTML = `
+                    <td colspan="23" style="text-align: center; padding: 20px; background-color: #f5f5f5;">
+                        <button class="btn btn-primary" onclick="loadMoreDays()" id="loadMoreBtn">
+                            Weitere 30 Tage laden
+                        </button>
+                    </td>
+                `;
+            }
+            
+            // Scroll to today if initial load
+            if (!append) {
+                setTimeout(() => {
+                    const todayRow = document.querySelector('.calendar-day-row td[colspan="23"]');
+                    if (todayRow && todayRow.textContent.includes('HEUTE')) {
+                        todayRow.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 100);
+            }
+            
+            isLoading = false;
+        }
+        
+        // Load more days function
+        function loadMoreDays() {
+            if (isLoading) return;
+            isLoading = true;
+            
+            // Remove load more button
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (loadMoreBtn) {
+                loadMoreBtn.textContent = 'Lade...';
+                loadMoreBtn.disabled = true;
+                const btnRow = loadMoreBtn.closest('tr');
+                btnRow.remove();
+            }
+            
+            // Load next batch
+            loadYear(true);
+        }
+
+        // Filter by month
+        function filterByMonth() {
+            const selectedMonth = document.getElementById('monthSelect').value;
+            const rows = document.querySelectorAll('#reportingTableBody tr');
+            
+            rows.forEach(row => {
+                if (selectedMonth === '' || row.getAttribute('data-month') === selectedMonth) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Apply weekly templates (refresh)
+        function applyWeeklyTemplates() {
+            if (confirm('Möchten Sie die Wochenvorlagen neu anwenden? Manuelle Änderungen gehen verloren.')) {
+                loadYear();
+            }
+        }
+
+        // Initialize reporting when switching to that tab
+        document.addEventListener('DOMContentLoaded', function() {
+            // Pre-select current year
+            const currentYear = new Date().getFullYear();
+            if (document.getElementById('yearSelect')) {
+                document.getElementById('yearSelect').value = currentYear;
+            }
+            
+            // Load reporting data if on reporting page
+            const reportingPage = document.getElementById('reportingPage');
+            if (reportingPage && reportingPage.classList.contains('active')) {
+                loadYear();
+            }
+            
+            // Set up IntersectionObserver for auto-loading
+            const observerOptions = {
+                root: null,
+                rootMargin: '100px',
+                threshold: 0.1
+            };
+            
+            const loadMoreObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !isLoading) {
+                        const loadMoreBtn = entry.target.querySelector('#loadMoreBtn');
+                        if (loadMoreBtn) {
+                            loadMoreDays();
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe load more buttons when they appear
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.nodeType === 1 && node.querySelector && node.querySelector('#loadMoreBtn')) {
+                            loadMoreObserver.observe(node);
+                        }
+                    });
+                });
+            });
+            
+            const tbody = document.getElementById('reportingTableBody');
+            if (tbody) {
+                observer.observe(tbody, { childList: true, subtree: true });
+            }
+        });
+
+        // Update row status when checkbox changes
+        function updateRowStatus(checkbox) {
+            const row = checkbox.closest('tr');
+            const statusCell = row.cells[16];
+            const bafin = row.cells[8];
+            
+            if (checkbox.checked) {
+                statusCell.innerHTML = '<span style="color: #28a745;">Aktiv</span>';
+                bafin.textContent = 'Ja';
+            } else {
+                statusCell.innerHTML = '<span style="color: #dc3545;">Inaktiv</span>';
+                bafin.textContent = '';
+            }
+            
+            // Save state to localStorage
+            saveReportingData();
+        }
+
+        // Open werbemittel modal from reporting
+        function openWerbemittelFromReporting(werbemittelType, date) {
+            // Find the clicked row
+            const tbody = document.getElementById('reportingTableBody');
+            const rows = tbody.getElementsByTagName('tr');
+            let clickedRow = null;
+            
+            for (let row of rows) {
+                if (row.cells.length > 13) {
+                    const werbemittelCell = row.cells[13];
+                    const werbemittelLink = werbemittelCell.querySelector('a');
+                    const dateCell = row.cells[1];
+                    
+                    if (werbemittelLink && werbemittelLink.textContent === werbemittelType && 
+                        dateCell && dateCell.textContent === date) {
+                        clickedRow = row;
+                        break;
+                    }
+                }
+            }
+            
+            // Extract data from the clicked row
+            let articleData = {
+                title: '',
+                isin: '',
+                wkn: '',
+                company: ''
+            };
+            
+            if (clickedRow) {
+                articleData.isin = clickedRow.cells[14].textContent || '';
+                articleData.company = clickedRow.cells[15].textContent || '';
+                articleData.title = clickedRow.cells[16].textContent || '';
+            }
+            
+            // Find matching werbemittel type in config
+            let matchingType = '';
+            Object.keys(werbemittelConfig).forEach(key => {
+                if (werbemittelConfig[key].name === werbemittelType) {
+                    matchingType = key;
+                }
+            });
+            
+            // Open modal with article data
+            openWerbemittelModal(articleData.title, articleData.isin, articleData.wkn, articleData.company);
+            
+            // Pre-select the werbemittel and load saved data
+            setTimeout(() => {
+                if (matchingType) {
+                    document.getElementById(matchingType).checked = true;
+                    updateForm();
+                }
+                
+                // Load saved data from the row
+                if (clickedRow) {
+                    document.getElementById('zeitraumVon').value = new Date(date.split('.').reverse().join('-')).toISOString().slice(0, 16);
+                    document.getElementById('kunde').value = clickedRow.cells[4].textContent || '';
+                    document.getElementById('preis').value = clickedRow.cells[5].textContent || '';
+                    document.getElementById('rechnungsnummer').value = clickedRow.cells[19].textContent || '';
+                    
+                    // Confirm ISIN if available
+                    if (articleData.isin && articleData.isin !== '-') {
+                        document.getElementById('isinConfirm').value = articleData.isin;
+                        validateISIN(document.getElementById('isinConfirm'));
+                    }
+                }
+            }, 100);
+        }
+
+        // Save reporting data to localStorage with debouncing
+        let saveTimeout;
+        function saveReportingData() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                const rows = document.querySelectorAll('#reportingTableBody tr:not(.calendar-day-row)');
+                const data = [];
+                
+                // Only save visible/loaded rows to improve performance
+                rows.forEach(row => {
+                    const checkbox = row.querySelector('.werbemittel-checkbox');
+                    if (checkbox && row.offsetParent !== null) { // Check if row is visible
+                        const rowData = {
+                            date: row.cells[1].textContent,
+                            werbemittel: row.cells[13].textContent,
+                            kunde: row.cells[4].textContent,
+                            preis: row.cells[5].textContent,
+                            rechnungsnummer: row.cells[19] ? row.cells[19].textContent : '',
+                            checked: checkbox.checked
+                        };
+                        data.push(rowData);
+                    }
+                });
+                
+                localStorage.setItem('reportingData', JSON.stringify(data));
+            }, 500); // Debounce for 500ms
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('werbemittelModal');
+            if (event.target == modal) {
+                closeWerbemittelModal();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -31,5 +31,7 @@ node_modules/
 dist/
 build/
 
-#claue
+# Dokumentation (nur lokal)
+CLAUDE.md
+DEVELOPER_STORY.md
 claude.md

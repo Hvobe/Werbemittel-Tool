@@ -4,76 +4,36 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a single-page web application called "Werbemittel Tool" (Advertising Tool) for managing news and advertising materials. The application was originally contained in a single HTML file (`werbemittel-tool-final.html`) but has been refactored into a modular structure with separate CSS and JavaScript files.
-
-## Architecture
-
-The application consists of two main sections:
-1. **News-Liste** - A news management interface displaying financial news items with ISIN/WKN codes
-2. **Werbemittel-Reporting** - Advertising material reporting and planning interface
-
-### Key Features
-- Modal-based advertising material configuration for 50+ different ad types
-- ISIN validation with proper checksum calculation
-- Template system for different advertising packages (Basis, Standard, Premium, Kampagne)
-- Export functionality for reporting data (CSV format)
-- Weekly template application for advertising campaigns
-- Calendar-based reporting view with dynamic loading
+This is a single-page web application called "Werbemittel Tool" (Advertising Tool) for managing news and advertising materials in the financial sector. The application runs entirely in the browser without any build process or backend dependencies.
 
 ## Development Commands
 
-No build process is required for this application:
-- **Run**: Simply open `index.html` in a modern web browser
-- **Bundle JavaScript** (if needed): The app uses bundled JS files (`app-bundle.js`, `config-bundle.js`) that combine module functionality
+- **Run application**: Open `index.html` directly in a modern web browser
+- **No build process**: The application uses native ES6 modules and runs without compilation
+- **Bundle creation**: If needed, combine modules into `app-bundle.js` and `config-bundle.js`
 
-## Code Structure
+## High-Level Architecture
 
-```
-/
-├── index.html              # Main HTML file
-├── css/
-│   ├── main.css           # Global styles and common components
-│   ├── news-list.css      # News list page specific styles
-│   ├── modal.css          # Modal and form styles
-│   └── reporting.css      # Reporting page specific styles
-├── js/
-│   ├── app.js             # Main application controller
-│   ├── config.js          # Configuration and constants
-│   ├── validation.js      # Input validation functions
-│   ├── modal.js           # Modal management and form handling
-│   ├── reporting.js       # Reporting page functionality
-│   ├── app-bundle.js      # Bundled version of app modules
-│   └── config-bundle.js   # Bundled version of config
-└── werbemittel-tool-final.html  # Original single-file version
-```
+The application follows a modular JavaScript architecture with separation of concerns:
 
-## Key JavaScript Modules
+1. **Page Controller Pattern**: `app.js` acts as the main controller, managing page transitions between News-Liste and Werbemittel-Reporting views. It delegates specific functionality to specialized modules.
 
-- **app.js**: Handles page navigation, application initialization, and global event listeners
-- **config.js**: Contains `werbemittelConfig` object defining all advertising types and their fields, plus template definitions
-- **validation.js**: ISIN validation with checksum calculation following ISO 6166 standard
-- **modal.js**: Modal operations, dynamic form generation, template loading, and preview updates
-- **reporting.js**: Calendar view generation, CSV export, weekly template application, and dynamic day loading
+2. **Configuration-Driven Forms**: The modal system dynamically generates forms based on the `werbemittelConfig` object, which defines 50+ advertising types with their specific fields, validation rules, and default values.
 
-## Advertising Material Types (Werbemittel)
+3. **Event-Driven Updates**: Components communicate through DOM events and direct function calls. The modal system triggers updates to the reporting calendar, which maintains its own state for each day's configurations.
 
-The system supports over 50 different advertising formats organized in categories:
-- **Premium Platzierungen**: topnews1-3, bubble, floating
-- **Standard Werbemittel**: Various app positions, push notifications, newsletters
-- **Artikel & Content**: artikel1-3, premiumbox variants
-- **App-Bereiche**: community, watchlist, portfolio, etc.
-- **Timeline**: timeline1-5 positions
-- **Push-Benachrichtigungen**: app-push variants, web-push
-- **Web-Werbemittel**: topnews-web, content-news, banner-ad
-- **Spezial Werbemittel**: socialshares, wallpaper, halfpagead
+4. **Client-Side Data Management**: All data is managed in-memory with no persistence layer. The reporting module generates CSV exports on-demand by traversing the DOM structure.
 
-Each type has specific configuration fields defined in `werbemittelConfig`.
+5. **Template System**: Pre-defined advertising packages (Basis, Standard, Premium, Kampagne) are applied through a mapping system that auto-configures multiple advertising types simultaneously. Weekly templates can be automatically applied to calendar weeks.
 
-## Important Implementation Details
+## Critical Implementation Details
 
-1. **ISIN Validation**: The validation function in `validation.js` implements the full ISO 6166 checksum algorithm
-2. **Modal System**: Supports multi-selection mode for configuring multiple ad types simultaneously
-3. **Reporting Page**: Uses a calendar-based view with lazy loading (initially loads 7 days, then more on demand)
-4. **Data Persistence**: All data is managed client-side with no backend integration
-5. **Export Functionality**: CSV export includes all configured advertising material data
-6. **Template System**: Pre-defined templates (Basis, Standard, Premium, Kampagne) auto-configure multiple ad types
+- **ISIN Validation**: Implements full ISO 6166 checksum validation algorithm with visual feedback (green/red borders). Supports multi-ISIN selection when news articles contain multiple securities.
+
+- **Modal Multi-Selection**: The modal supports configuring multiple advertising types simultaneously, with shared field values automatically propagating across selected types.
+
+- **Dynamic Calendar Loading**: The reporting calendar initially loads 7 days, then dynamically loads additional days on scroll. Weekly templates are automatically applied silently on page load.
+
+- **Export System**: CSV generation traverses the DOM to collect all configured advertising materials, formatting them with proper escaping and UTF-8 BOM for Excel compatibility.
+
+- **App-Push Configuration**: Special handling for app-push types with time-shifted retargeting fields, dropdown selections for predefined values, and datetime pickers for scheduling.

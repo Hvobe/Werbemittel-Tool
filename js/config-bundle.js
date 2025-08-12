@@ -84,260 +84,318 @@ const werbemittelConfig = {
             platzierung: 'Rechts'
         }
     },
-    // App-Bereiche
-    'community': {
-        name: 'Community',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'watchlist': {
-        name: 'Watchlist',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'portfolio': {
-        name: 'Portfolio',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'news-fuer-dich': {
-        name: 'News für dich',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'diskussion': {
-        name: 'Diskussion',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'nutzerkommentare': {
-        name: 'Nutzerkommentare',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'news': {
-        name: 'News',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'news-favoriten': {
-        name: 'News Favoriten',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'boerse': {
-        name: 'Börse',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'widget': {
-        name: 'Widget',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'notizen': {
-        name: 'Notizen',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'suchergebnisse': {
-        name: 'Suchergebnisse',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'info-popup': {
-        name: 'Info-Pop Up',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'timeline1': {
-        name: 'Timeline 1',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'timeline2': {
-        name: 'Timeline 2',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'timeline3': {
-        name: 'Timeline 3',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'timeline4': {
-        name: 'Timeline 4',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'timeline5': {
-        name: 'Timeline 5',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'kontextmenu': {
-        name: 'Kontextmenü',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'hashtag': {
-        name: 'Hashtag',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'bubble': {
-        name: 'Bubble',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe'],
-        defaults: {
-            zeitraum: '24h',
-            anzeigeDauer: '5s'
-        }
-    },
-    'aktientrends': {
-        name: 'Aktientrends',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe']
-    },
-    'floating': {
-        name: 'Floating',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum', 'hintergrundfarbe', 'textfarbe'],
-        defaults: {
-            anzeigeHaeufigkeit: '1x täglich',
-            anzeigeDauer: '5 Sekunden'
-        }
-    },
+    
     // Push-Benachrichtigungen
     'app-push': {
-        name: 'App-Push Hauptversand',
-        fields: ['empfaengerkreis', 'testgeraete', 'feed', 'mobileZielUrl', 'wertpapier', 'kunde', 'werbung', 'versandzeit', 'titel', 'nachricht', 'bild'],
+        name: 'App-Push Versand',
+        fields: [
+            // Grundeinstellungen
+            'empfaengerkreis',
+            'testgeraete',
+            'feed',
+            'mobileZielUrl',
+            'wertpapier',
+            'kunde',
+            'werbungAnzeige',
+            
+            // Hauptversand
+            'hauptversand_versandzeit',
+            'hauptversand_titel',
+            'hauptversand_nachricht',
+            'hauptversand_bild',
+            
+            // Retargeting 1
+            'retargeting1_versandzeit',
+            'retargeting1_titel',
+            'retargeting1_nachricht',
+            'retargeting1_bild',
+            
+            // Retargeting 2
+            'retargeting2_versandzeit',
+            'retargeting2_titel',
+            'retargeting2_nachricht',
+            'retargeting2_bild',
+            
+            // Retargeting 3
+            'retargeting3_versandzeit',
+            'retargeting3_titel',
+            'retargeting3_nachricht',
+            'retargeting3_bild'
+        ],
         defaults: {
             empfaengerkreis: 'Einzelne Testgeräte',
+            testgeraete: 't70b: Samsung',
             feed: 'Werbung (Hot Stocks)',
-            versandzeit: new Date().toISOString().slice(0, 16)
+            wertpapier: 'Wählen Sie ein Wertpapier',
+            hauptversand_versandzeit: new Date().toISOString().slice(0, 16).replace('T', ' '),
+            hauptversand_titel: 'z.Bsp. Eilmeldung',
+            hauptversand_nachricht: 'z.Bsp. DAX steigt auf über 10.000 Punkte',
+            hauptversand_bild: 'z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg',
+            retargeting1_versandzeit: '',
+            retargeting1_titel: 'z.Bsp. Eilmeldung',
+            retargeting1_nachricht: 'z.Bsp. DAX steigt auf über 10.000 Punkte',
+            retargeting1_bild: 'z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg',
+            retargeting2_versandzeit: '',
+            retargeting2_titel: 'z.Bsp. Eilmeldung',
+            retargeting2_nachricht: 'z.Bsp. DAX steigt auf über 10.000 Punkte',
+            retargeting2_bild: 'z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg',
+            retargeting3_versandzeit: '',
+            retargeting3_titel: 'z.Bsp. Eilmeldung',
+            retargeting3_nachricht: 'z.Bsp. DAX steigt auf über 10.000 Punkte',
+            retargeting3_bild: 'z.Bsp. http://media.boersennews.de/images/news/ölpreis.180.jpg'
         }
     },
-    'app-push-retargeting1': {
-        name: 'App-Push Retargeting 1',
-        fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
-        defaults: {
-            versandzeit: new Date().toISOString().slice(0, 16)
-        }
-    },
-    'app-push-retargeting2': {
-        name: 'App-Push Retargeting 2',
-        fields: ['versandzeit', 'titel', 'nachricht', 'bild'],
-        defaults: {
-            versandzeit: new Date().toISOString().slice(0, 16)
-        }
-    },
+    
+    // Web Push Benachrichtigungen
     'web-push': {
         name: 'Web-Push',
         fields: ['empfaenger', 'versandzeit', 'titel', 'text', 'url', 'bild', 'username'],
         defaults: {
-            empfaenger: ['01'],
-            versandzeit: new Date().toISOString().slice(0, 16)
+            versandzeit: new Date().toISOString().slice(0, 16).replace('T', ' ')
         }
     },
-    // Web-Werbemittel
-    'topnews-web': {
-        name: 'Top News (Web)',
+    
+    // App Werbemittel
+    '25-android-ios-tg3': {
+        name: '25% Android+IOS App TG 3',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    '25-android-ios-tg4': {
+        name: '25% Android+IOS App TG 4',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    '25-android-ios-ret': {
+        name: '25% Android+IOS App inkl. Ret.',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'watchlist-teaser': {
+        name: 'Watchlist-Teaser Android-IOS',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'floatingbanner': {
+        name: 'FloatingBanner',
+        fields: ['zielUrl', 'bild', 'zeitraum', 'platzierung'],
+        defaults: {
+            platzierung: 'Oben'
+        }
+    },
+    'huawei-app': {
+        name: 'Huawei-App',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'topnews-app-1': {
+        name: 'TopNews App Position 1',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {
+            position: 1
+        }
+    },
+    'topnews-app-2': {
+        name: 'TopNews App Position 2',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {
+            position: 2
+        }
+    },
+    'searchad-app': {
+        name: 'SearchAd App',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'suchbegriffe'],
+        defaults: {}
+    },
+    'bubble': {
+        name: 'Bubble',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+        defaults: {}
+    },
+    'floating': {
+        name: 'Floating Banner',
+        fields: ['zielUrl', 'bild', 'zeitraum', 'animationstyp'],
+        defaults: {
+            animationstyp: 'Slide-In'
+        }
+    },
+    'performance-teaser': {
+        name: 'Performance Teaser',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'navigations-bubble': {
+        name: 'Navigations Bubble',
+        fields: ['zielUrl', 'titel', 'text', 'position'],
+        defaults: {}
+    },
+    'diskussionsteaser': {
+        name: 'Diskussionsteaser',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'community': {
+        name: 'Community',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'watchlist': {
+        name: 'Watchlist',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'portfolio': {
+        name: 'Portfolio',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'boerse': {
+        name: 'Börse',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'diskussion': {
+        name: 'Diskussion',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'aktientrends': {
+        name: 'Aktientrends',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'widget': {
+        name: 'Widget',
+        fields: ['zielUrl', 'titel', 'widgetTyp', 'zeitraum'],
+        defaults: {}
+    },
+    'news': {
+        name: 'News',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'news-favoriten': {
+        name: 'News Favoriten',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'news-fuer-dich': {
+        name: 'News für dich',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'nutzerkommentare': {
+        name: 'Nutzerkommentare',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'suchergebnisse': {
+        name: 'Suchergebnisse',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'suchbegriffe'],
+        defaults: {}
+    },
+    'info-popup': {
+        name: 'Info-Pop Up',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'anzeigedauer'],
+        defaults: {
+            anzeigedauer: '5 Sekunden'
+        }
+    },
+    'timeline1': {
+        name: 'Timeline 1',
         fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
         defaults: {
-            position: 1,
-            zeitraum: '08:00 - 22:00'
+            position: 1
         }
     },
+    'timeline2': {
+        name: 'Timeline 2',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+        defaults: {
+            position: 2
+        }
+    },
+    'timeline3': {
+        name: 'Timeline 3',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+        defaults: {
+            position: 3
+        }
+    },
+    'timeline4': {
+        name: 'Timeline 4',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+        defaults: {
+            position: 4
+        }
+    },
+    'timeline5': {
+        name: 'Timeline 5',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
+        defaults: {
+            position: 5
+        }
+    },
+    
+    // Portal Werbemittel
+    'topnews-web': {
+        name: 'Top News (Web)',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
     'content-news': {
-        name: 'Content News',
+        name: 'Content News Mitte',
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
+        defaults: {}
+    },
+    'content-news-unten': {
+        name: 'Content News Unten',
         fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
         defaults: {}
     },
     'banner-ad': {
         name: 'Banner Ad',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum', 'platzierung'],
-        defaults: {}
+        fields: ['zielUrl', 'bild', 'zeitraum', 'bannerGröße'],
+        defaults: {
+            bannerGröße: '728x90'
+        }
     },
-    'ticker-web': {
-        name: 'Ticker (Web)',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
-        defaults: {}
+    'ticker-portal': {
+        name: 'Ticker',
+        fields: ['zielUrl', 'titel', 'text', 'geschwindigkeit'],
+        defaults: {
+            geschwindigkeit: 'Normal'
+        }
     },
     'redaktioneller-hinweis': {
         name: 'Redaktioneller Werbehinweis',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    // Standard App Werbemittel
-    '25-android-ios-tg3': {
-        name: '25% Android+IOS App TG 3',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    '25-android-ios-tg4': {
-        name: '25% Android+IOS App TG 4',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'watchlist-teaser': {
-        name: 'Watchlist-Teaser Android-IOS',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'floatingbanner': {
-        name: 'FloatingBanner',
-        fields: ['zielUrl', 'titel', 'bild', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    '25-android-ios-ret': {
-        name: '25% Android+IOS App inkl. Ret.',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'huawei-app': {
-        name: 'Huawei-App',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'browser-push': {
-        name: 'Browser-Push',
-        fields: ['zielUrl', 'titel', 'text', 'zeitraum'],
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum'],
         defaults: {}
     },
     'bn-newsletter': {
         name: 'BN-Newsletter',
-        fields: ['zielUrl', 'titel', 'text', 'zeitraum'],
+        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'versandzeit'],
         defaults: {}
     },
-    'performance-teaser': {
-        name: 'Performance Teaser',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'navigations-bubble': {
-        name: 'Navigations Bubble',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
-        defaults: {}
-    },
-    'topnews-app-1': {
-        name: 'TopNews App Position 1',
-        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
-        defaults: { position: 1 }
-    },
-    'topnews-app-2': {
-        name: 'TopNews App Position 2',
-        fields: ['zielUrl', 'titel', 'text', 'bild', 'wertpapier', 'zeitraum', 'position'],
-        defaults: { position: 2 }
-    },
-    'ticker-portal': {
-        name: 'Ticker Portal',
+    'notizen': {
+        name: 'Notizen',
         fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
         defaults: {}
     },
-    'diskussionsteaser': {
-        name: 'Diskussionsteaser',
-        fields: ['zielUrl', 'titel', 'wertpapier', 'zeitraum'],
+    'kontextmenu': {
+        name: 'Kontextmenü',
+        fields: ['zielUrl', 'titel', 'text', 'menüpunkt'],
         defaults: {}
     },
-    'searchad-app': {
-        name: 'SearchAd App (Anzeige in der Suchfunktion)',
-        fields: ['zielUrl', 'titel', 'text', 'wertpapier', 'zeitraum'],
+    'hashtag': {
+        name: 'Hashtag',
+        fields: ['zielUrl', 'hashtag', 'text', 'zeitraum'],
         defaults: {}
     }
 };
 
-// Template configurations
+// Template Configurations
 const templates = {
-    'aktien-standard': {
-        name: 'Aktien Standard',
-        items: ['topnews1', 'aktientrends', 'watchlist']
-    },
-    'breaking-news': {
-        name: 'Breaking News',
-        items: ['bubble', 'floating', 'topnews1']
-    },
-    'premium': {
-        name: 'Premium Paket',
-        items: ['topnews1', 'topnews2', 'bubble', 'floating']
-    },
     'basis': {
         name: 'Basis Paket',
         items: ['topnews1', 'artikel']
@@ -346,13 +404,29 @@ const templates = {
         name: 'Standard Paket',
         items: ['topnews1', 'topnews2', 'artikel', 'artikel2']
     },
+    'premium': {
+        name: 'Premium Paket',
+        items: ['topnews1', 'topnews2', 'topnews3', 'artikel', 'artikel2', 'artikel3', 'premiumboxstart']
+    },
     'kampagne': {
         name: 'Kampagne',
         items: ['topnews1', 'topnews2', 'topnews3', 'artikel', 'artikel2', 'artikel3', 'premiumboxstart', 'premiumbox', 'premiumbox2', 'socialshares', 'wallpaper', 'halfpagead']
+    },
+    'app-paket': {
+        name: 'App Paket',
+        items: ['topnews-app-1', 'topnews-app-2', 'bubble', 'floating', 'timeline1', 'timeline2']
+    },
+    'push-paket': {
+        name: 'Push Paket',
+        items: ['app-push', 'web-push']
+    },
+    'portal-basis': {
+        name: 'Portal Basis',
+        items: ['topnews-web', 'content-news', 'banner-ad']
     }
 };
 
-// Weekly template configuration
+// Weekly Templates Configuration
 const weeklyTemplates = {
     monday: 'standard',
     tuesday: 'basis',
@@ -362,3 +436,8 @@ const weeklyTemplates = {
     saturday: 'basis',
     sunday: 'basis'
 };
+
+// Globale Exports für die Verwendung in anderen Modulen
+window.werbemittelConfig = werbemittelConfig;
+window.templates = templates;
+window.weeklyTemplates = weeklyTemplates;

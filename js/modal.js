@@ -235,13 +235,33 @@ function updateSpecificSettings(selectedItems) {
             'position': 'Positionierung',
             'kategorie': 'Kategorisierung',
             // App-Push Gruppierungen
-            'empfaengerkreis': 'Push-Versand Einstellungen',
-            'testgeraete': 'Push-Versand Einstellungen',
-            'feed': 'Push-Versand Einstellungen',
-            'mobileZielUrl': 'Push-Versand Einstellungen',
+            'empfaengerkreis': 'Push-Versand Grundeinstellungen',
+            'testgeraete': 'Push-Versand Grundeinstellungen',
+            'feed': 'Push-Versand Grundeinstellungen',
+            'mobileZielUrl': 'Push-Versand Grundeinstellungen',
             'kunde': 'Kundeninformationen',
             'kundeName': 'Kundeninformationen',
-            'werbung': 'Kundeninformationen',
+            'werbungAnzeige': 'Kundeninformationen',
+            // Hauptversand
+            'hauptversand_versandzeit': 'Hauptversand',
+            'hauptversand_titel': 'Hauptversand',
+            'hauptversand_nachricht': 'Hauptversand',
+            'hauptversand_bild': 'Hauptversand',
+            // Retargeting 1
+            'retargeting1_versandzeit': 'Retargeting 1',
+            'retargeting1_titel': 'Retargeting 1',
+            'retargeting1_nachricht': 'Retargeting 1',
+            'retargeting1_bild': 'Retargeting 1',
+            // Retargeting 2
+            'retargeting2_versandzeit': 'Retargeting 2',
+            'retargeting2_titel': 'Retargeting 2',
+            'retargeting2_nachricht': 'Retargeting 2',
+            'retargeting2_bild': 'Retargeting 2',
+            // Retargeting 3
+            'retargeting3_versandzeit': 'Retargeting 3',
+            'retargeting3_titel': 'Retargeting 3',
+            'retargeting3_nachricht': 'Retargeting 3',
+            'retargeting3_bild': 'Retargeting 3',
             'versandzeit': 'Zeitplanung',
             'titel': 'Nachrichteninhalt',
             'nachricht': 'Nachrichteninhalt'
@@ -302,10 +322,30 @@ function generateFieldHTML(field) {
         'mobileZielUrl': 'Mobile Ziel-URL',
         'kunde': 'Kunde',
         'kundeName': 'Name',
-        'werbung': 'Werbung/Anzeige',
+        'werbungAnzeige': 'Werbung/Anzeige',
         'versandzeit': 'Versandzeit',
         'titel': 'Titel',
-        'nachricht': 'Nachricht'
+        'nachricht': 'Nachricht',
+        // Hauptversand Labels
+        'hauptversand_versandzeit': 'Versandzeit (Hauptversand)',
+        'hauptversand_titel': 'Titel (Hauptversand)',
+        'hauptversand_nachricht': 'Nachricht (Hauptversand)',
+        'hauptversand_bild': 'Bild (Hauptversand)',
+        // Retargeting 1 Labels
+        'retargeting1_versandzeit': 'Versandzeit (Retargeting 1)',
+        'retargeting1_titel': 'Titel (Retargeting 1)',
+        'retargeting1_nachricht': 'Nachricht (Retargeting 1)',
+        'retargeting1_bild': 'Bild (Retargeting 1)',
+        // Retargeting 2 Labels
+        'retargeting2_versandzeit': 'Versandzeit (Retargeting 2)',
+        'retargeting2_titel': 'Titel (Retargeting 2)',
+        'retargeting2_nachricht': 'Nachricht (Retargeting 2)',
+        'retargeting2_bild': 'Bild (Retargeting 2)',
+        // Retargeting 3 Labels
+        'retargeting3_versandzeit': 'Versandzeit (Retargeting 3)',
+        'retargeting3_titel': 'Titel (Retargeting 3)',
+        'retargeting3_nachricht': 'Nachricht (Retargeting 3)',
+        'retargeting3_bild': 'Bild (Retargeting 3)'
     };
     
     const label = labels[field] || field.charAt(0).toUpperCase() + field.slice(1);
@@ -357,28 +397,38 @@ function generateFieldHTML(field) {
             <input type="text" id="${field}" name="${field}" 
                    placeholder="z.B. t70b: Samsung">
         `;
-    } else if (field === 'versandzeit') {
+    } else if (field === 'werbungAnzeige') {
+        // Werbung/Anzeige Checkbox
+        return `
+            <label>
+                <input type="checkbox" id="${field}" name="${field}">
+                ${label}
+            </label>
+        `;
+    } else if (field === 'versandzeit' || field.includes('_versandzeit')) {
         // Versandzeit - Datetime Local Input
+        const defaultValue = field === 'hauptversand_versandzeit' ? 
+            new Date().toISOString().slice(0, 16) : '';
         return `
             <label for="${field}">${label}</label>
             <input type="datetime-local" id="${field}" name="${field}" 
-                   value="${new Date().toISOString().slice(0, 16)}">
+                   value="${defaultValue}">
         `;
-    } else if (field === 'titel') {
+    } else if (field === 'titel' || field.includes('_titel')) {
         // Titel Input mit Beispiel
         return `
             <label for="${field}">${label}</label>
             <input type="text" id="${field}" name="${field}" 
                    placeholder="z.B. Eilmeldung">
         `;
-    } else if (field === 'nachricht') {
+    } else if (field === 'nachricht' || field.includes('_nachricht')) {
         // Nachricht Textarea
         return `
             <label for="${field}">${label}</label>
             <textarea id="${field}" name="${field}" rows="3" 
                       placeholder="z.B. DAX steigt auf über 10.000 Punkte"></textarea>
         `;
-    } else if (field === 'bild') {
+    } else if (field === 'bild' || field.includes('_bild')) {
         // Bild-URL Input mit Beispiel
         return `
             <label for="${field}">${label}</label>

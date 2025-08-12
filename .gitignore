@@ -30,3 +30,6 @@ node_modules/
 # Build-Dateien (falls später hinzugefügt)
 dist/
 build/
+
+#claue
+claude.md
